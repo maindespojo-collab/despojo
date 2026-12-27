@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Jardín de Cenizas - Sicología del Despojo</title>
+
+    <script>
+        if (!localStorage.getItem("usuarioLogueado")) {
+            window.location.href = "salida.html";
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 24px; box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif; color: #e1e4e6;
+            min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center; padding-bottom: 100px;
+            background-image: linear-gradient(rgba(10, 12, 16, 0.72), rgba(10, 12, 16, 0.72)), url('tunel.jpg');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            background-color: #0a0c10; text-align: center;
+        }
+
+        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 24px; margin: 20px 0 8px; letter-spacing: 2px; text-shadow: 2px 4px 15px rgba(0,0,0,1); }
+        .contador-sesion { font-size: 11px; color: #94a3b8; letter-spacing: 1px; margin-bottom: 18px; }
+
+        .contenedor-jardin { width: 100%; max-width: 340px; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
+        .consigna { font-size: 13px; color: #cbd5e1; margin: 0 0 14px; }
+
+        .marco-ceniza { position: relative; width: 100%; min-height: 128px; margin-bottom: 14px; }
+
+        #input-ceniza {
+            width: 100%; height: 128px; background: rgba(10, 12, 16, 0.55);
+            border: 1px solid #c4a46c; color: #fff; padding: 15px;
+            box-sizing: border-box; border-radius: 4px; font-family: 'Montserrat', sans-serif;
+            font-size: 13px; line-height: 1.45; resize: none; outline: none;
+        }
+        #input-ceniza:focus { border-color: #e3d3b4; background: rgba(15, 23, 42, 0.75); }
+        #input-ceniza.oculto { visibility: hidden; pointer-events: none; }
+
+        /* Capa fantasma que se disuelve como humo */
+        .humo-ceniza {
+            position: absolute; inset: 0; padding: 15px; box-sizing: border-box;
+            border: 1px solid rgba(196, 164, 108, 0.35); border-radius: 4px;
+            background: rgba(10, 12, 16, 0.35); color: #e3d3b4;
+            font-family: 'Montserrat', sans-serif; font-size: 13px; line-height: 1.45;
+            white-space: pre-wrap; word-break: break-word; overflow: hidden;
+            pointer-events: none; opacity: 1; filter: blur(0px);
+            letter-spacing: 0px; transform: scale(1);
+            transition: filter 2.5s ease-in-out, opacity 2.5s ease-in-out, letter-spacing 2.5s ease-in-out, transform 2.5s ease-in-out;
+        }
+        .humo-ceniza.disolver {
+            filter: blur(16px);
+            opacity: 0;
+            letter-spacing: 14px;
+            transform: scale(0.86) translateY(-10px);
+        }
+
+        .btn-ritual {
+            padding: 12px 24px; border: 1px solid #c4a46c;
+            background: rgba(196, 164, 108, 0.14); color: #e3d3b4;
+            cursor: pointer; text-transform: uppercase; font-size: 11px;
+            letter-spacing: 2px; font-weight: 700; width: 100%; border-radius: 4px;
+        }
+        .btn-ritual:active { background: #c4a46c; color: #0a0c10; }
+        .btn-ritual:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .cierre-ceniza {
+            display: none; margin-top: 10px; padding: 20px 16px;
+            border: 1px solid rgba(196, 164, 108, 0.35);
+            background: rgba(10, 12, 16, 0.72); border-radius: 8px;
+        }
+        .cierre-ceniza.visible { display: block; animation: aparecer 0.9s ease; }
+        @keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .cierre-ceniza p { font-style: italic; color: #c4a46c; margin: 0 0 16px; font-size: 14px; }
+
+        /* Menú Inferior */
+        .menu-inferior {
+            position: fixed; bottom: 0; left: 0; right: 0; height: 75px;
+            background: rgba(15, 18, 22, 0.95); backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(196, 164, 108, 0.25);
+            display: flex; justify-content: center; align-items: center; gap: 15px; padding: 0 20px; z-index: 100;
+        }
+        .btn-nav { flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #c4a46c; color: #c4a46c; padding: 12px; border-radius: 4px; text-decoration: none; text-align: center; font-weight: bold; font-size: 12px; text-transform: uppercase; }
+        .btn-salir-menu { flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #ff6b6b; color: #ff6b6b; padding: 12px; border-radius: 4px; cursor: pointer; font-size: 12px; text-transform: uppercase; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>Jardín de Cenizas</h1>
+    <div id="contador-sesion" class="contador-sesion">Soltados hoy: 0</div>
+
+    <div class="contenedor-jardin">
+        <div id="area-transmutacion">
+            <p class="consigna">Depositá acá lo que querés soltar. No queda guardado en ningún lado.</p>
+            <div class="marco-ceniza">
+                <textarea id="input-ceniza" placeholder="Escribí lo que querés dejar ir..." maxlength="300"></textarea>
+            </div>
+            <button id="btn-transmutar" class="btn-ritual" type="button" onclick="transmutar()">Convertir en Ceniza</button>
+        </div>
+
+        <div id="cierre-ceniza" class="cierre-ceniza">
+            <p>Cenizas al viento. Ya no pesa acá.</p>
+            <button class="btn-ritual" type="button" onclick="prepararNuevo()">Soltar otra cosa</button>
+        </div>
+    </div>
+
+    <nav class="menu-inferior">
+        <a href="vestidor.html" class="btn-nav">Vestidor</a>
+        <button class="btn-salir-menu" type="button" onclick="cerrarSesion()">Salir</button>
+    </nav>
+
+    <script>
+        let soltadosEnSesion = 0;
+        let enProceso = false;
+
+        function transmutar() {
+            if (enProceso) return;
+
+            const input = document.getElementById("input-ceniza");
+            const btn = document.getElementById("btn-transmutar");
+            const marco = document.querySelector(".marco-ceniza");
+            const texto = input.value.trim();
+
+            if (!texto) return;
+
+            enProceso = true;
+            btn.disabled = true;
+
+            const humo = document.createElement("div");
+            humo.className = "humo-ceniza";
+            humo.textContent = texto;
+            marco.appendChild(humo);
+
+            input.value = "";
+            input.classList.add("oculto");
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    humo.classList.add("disolver");
+                });
+            });
+
+            setTimeout(() => {
+                humo.remove();
+                document.getElementById("area-transmutacion").style.display = "none";
+                soltadosEnSesion += 1;
+                document.getElementById("contador-sesion").textContent = `Soltados hoy: ${soltadosEnSesion}`;
+                document.getElementById("cierre-ceniza").classList.add("visible");
+                enProceso = false;
+                btn.disabled = false;
+            }, 2550);
+        }
+
+        function prepararNuevo() {
+            document.getElementById("cierre-ceniza").classList.remove("visible");
+            const area = document.getElementById("area-transmutacion");
+            const input = document.getElementById("input-ceniza");
+            area.style.display = "block";
+            input.classList.remove("oculto");
+            input.value = "";
+            input.focus();
+        }
+
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioLogueado");
+            window.location.href = "salida.html";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
+    <title>El Oráculo - Sicología del Despojo</title>
+
+    <script>
+        if (!localStorage.getItem("usuarioLogueado")) {
+            window.location.href = "salida.html";
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 24px; box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif; color: #e1e4e6;
+            min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center; padding-bottom: 100px;
+            background-image: linear-gradient(rgba(10, 12, 16, 0.45), rgba(10, 12, 16, 0.45)), url('tunel.jpg');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            background-color: #0a0c10; text-align: center;
+        }
+
+        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 24px; margin: 20px 0; letter-spacing: 2px; text-shadow: 2px 4px 15px rgba(0,0,0,1); }
+        
+        .contenedor-ritual { width: 100%; max-width: 350px; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
+        
+        .fase { display: none; width: 100%; }
+        .fase.activa { display: block; animation: fadein 0.6s ease; }
+        @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        textarea {
+            width: 100%; height: 105px;
+            background: rgba(10, 12, 16, 0.72);
+            border: 1px solid #c4a46c; color: #fff;
+            padding: 14px; box-sizing: border-box; border-radius: 4px;
+            font-family: 'Montserrat', sans-serif; font-size: 13px;
+            line-height: 1.45; resize: none; margin-bottom: 14px; outline: none;
+        }
+        textarea:focus { border-color: #e3d3b4; }
+        
+        /* Grilla de 12 cartas */
+        .grilla-cartas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; }
+        .carta { 
+            height: 70px; border: 1px solid #c4a46c; display: flex; align-items: center; justify-content: center; 
+            cursor: pointer; border-radius: 4px; background: rgba(196, 164, 108, 0.12);
+            font-family: 'Cinzel', serif; font-size: 18px; color: #c4a46c; transition: all 0.25s ease;
+        }
+        .carta:active { background: #c4a46c; color: #0a0c10; transform: scale(0.97); }
+
+        .btn-ritual {
+            padding: 12px 24px; border: 1px solid #c4a46c;
+            background: rgba(196, 164, 108, 0.16); color: #e3d3b4;
+            cursor: pointer; text-transform: uppercase; font-size: 12px;
+            letter-spacing: 1.8px; font-weight: 700; width: 100%; border-radius: 4px;
+        }
+        .btn-ritual:active { background: #c4a46c; color: #0a0c10; }
+
+        .btn-secundario {
+            margin-top: 10px; padding: 11px 18px;
+            border: 1px solid rgba(196, 164, 108, 0.5);
+            background: rgba(10, 12, 16, 0.75); color: #c4a46c;
+            cursor: pointer; text-transform: uppercase; font-size: 11px;
+            letter-spacing: 1.4px; font-weight: 600; width: 100%; border-radius: 4px;
+        }
+        .btn-secundario:active { background: rgba(196, 164, 108, 0.2); }
+
+        .caja-resultado {
+            margin-top: 12px; padding: 20px;
+            border: 1px solid rgba(196,164,108,0.4);
+            background: rgba(10, 12, 16, 0.8);
+            border-radius: 8px; text-align: left;
+        }
+        .etiqueta-carta {
+            font-family: 'Cinzel', serif; font-size: 11px;
+            color: #c4a46c; letter-spacing: 1.6px; text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .pregunta-reflejada {
+            font-size: 12px; color: #94a3b8;
+            border-left: 2px solid rgba(196, 164, 108, 0.55);
+            padding-left: 10px; margin: 0 0 14px 0;
+        }
+        #mensaje-final {
+            font-style: italic; color: #e3d3b4;
+            line-height: 1.55; margin: 0 0 16px 0; font-size: 14px;
+        }
+        .golpe-accionar {
+            padding: 13px 14px;
+            background: rgba(196, 164, 108, 0.14);
+            border-left: 3px solid #c4a46c;
+            border-radius: 0 4px 4px 0;
+        }
+        .golpe-accionar span {
+            font-family: 'Cinzel', serif; font-size: 10px;
+            color: #c4a46c; letter-spacing: 1.4px; text-transform: uppercase;
+            display: block; margin-bottom: 5px;
+        }
+        #accion-final {
+            margin: 0; font-size: 13px; font-weight: 600;
+            color: #ffffff; line-height: 1.45;
+        }
+
+        .menu-inferior { 
+            position: fixed; bottom: 0; left: 0; right: 0; height: 75px; 
+            background: rgba(15, 18, 22, 0.95); backdrop-filter: blur(10px); 
+            border-top: 1px solid rgba(196, 164, 108, 0.25); 
+            display: flex; justify-content: center; align-items: center; gap: 15px; padding: 0 20px; z-index: 100; 
+        }
+        .btn-nav { flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #c4a46c; color: #c4a46c; padding: 12px; border-radius: 4px; text-decoration: none; text-align: center; font-weight: bold; font-size: 12px; text-transform: uppercase; }
+        .btn-salir-menu { flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #ff6b6b; color: #ff6b6b; padding: 12px; border-radius: 4px; cursor: pointer; font-size: 12px; text-transform: uppercase; font-weight: bold; }
+
+        .toast-notificacion {
+            position: fixed; top: -60px; left: 50%; transform: translateX(-50%);
+            background: rgba(10, 12, 16, 0.95); border: 1px solid rgba(196, 164, 108, 0.5);
+            color: #e3d3b4; padding: 11px 18px; border-radius: 4px;
+            font-size: 12px; font-weight: 600; z-index: 1000;
+            transition: top 0.35s ease, opacity 0.35s ease; opacity: 0; pointer-events: none;
+        }
+        .toast-notificacion.mostrar { top: 20px; opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <h1>El Oráculo</h1>
+
+    <div class="contenedor-ritual">
+        <div id="fase-1" class="fase activa">
+            <p>Sentate frente a la mesa y tirá tu pregunta...</p>
+            <textarea id="intencion" placeholder="¿Qué no querés ver o qué seguís estirando?" maxlength="260"></textarea>
+            <button class="btn-ritual" type="button" onclick="iniciarTirada()">Consultar</button>
+        </div>
+
+        <div id="fase-2" class="fase">
+            <p>Elegí una carta. No la pienses dos veces:</p>
+            <div id="grilla-cartas" class="grilla-cartas"></div>
+            <button class="btn-secundario" type="button" onclick="pasarAFase(1)">Cambiar pregunta</button>
+        </div>
+
+        <div id="fase-3" class="fase">
+            <div class="caja-resultado">
+                <div id="etiqueta-carta" class="etiqueta-carta">Carta</div>
+                <p id="pregunta-reflejada" class="pregunta-reflejada"></p>
+                <p id="mensaje-final"></p>
+                <div class="golpe-accionar">
+                    <span>El sacudón</span>
+                    <p id="accion-final"></p>
+                </div>
+            </div>
+            <button class="btn-ritual" type="button" style="margin-top: 14px;" onclick="nuevoRitual()">Nuevo Ritual</button>
+        </div>
+    </div>
+
+    <nav class="menu-inferior">
+        <a href="vestidor.html" class="btn-nav">Vestidor</a>
+        <button class="btn-salir-menu" type="button" onclick="cerrarSesion()">Salir</button>
+    </nav>
+
+    <script>
+        const CARTAS = [
+            {
+                mensaje: "La carta dice que el ciclo ya terminó, pero vos seguís golpeando la puerta para que te inviten a pasar.",
+                accion: "Cortá el contacto o cerrá el tema hoy. Sin despedidas eternas."
+            },
+            {
+                mensaje: "Buscás señales afuera porque te da terror aceptar lo que ya sabés por dentro.",
+                accion: "Decite en voz alta la verdad incómoda que tapaste con tu pregunta."
+            },
+            {
+                mensaje: "Te escudás en la duda para no pagar el costo de elegir.",
+                accion: "Elegí un bando ahora mismo. Estar en el medio también es perder."
+            },
+            {
+                mensaje: "No te falta futuro; te sobra lastre ocupando el asiento del conductor.",
+                accion: "Sacá de encima una cosa concreta —un chat, un objeto, un compromiso— antes de seguir."
+            },
+            {
+                mensaje: "Querés controlar el final antes de empezar. Eso es miedo disfrazado de estrategia.",
+                accion: "Hacé el primer movimiento chiquito hoy, aunque no tengas garantizado el resultado."
+            },
+            {
+                mensaje: "La carta marca una carencia disfrazada de vínculo: estás negociando tu eje para no quedarte solo.",
+                accion: "Poné el límite que venís postergando. Si se rompe por eso, ya estaba roto."
+            },
+            {
+                mensaje: "Estás dando de más para comprar pertenencia. Nadie te pidió que te vacíes.",
+                accion: "Dejá de resolverle la vida a quien no te pidió ayuda y volvé a tu carril."
+            },
+            {
+                mensaje: "Tu boca quiere reaccionar para tener razón; tu poder está en no morder el anzuelo.",
+                accion: "No mandes ese mensaje. Guardá el teléfono y mové el cuerpo."
+            },
+            {
+                mensaje: "Lo que llamás final es el piso firme que te faltaba para dejar de mendigar migajas.",
+                accion: "Cerrá esa pestaña mental y ocupate de lo que sí tenés en la mano."
+            },
+            {
+                mensaje: "Ya tenés el diagnóstico. Seguir preguntando es solo patear la incomodidad.",
+                accion: "Ejecutá la decisión que venís esquivando en los próximos 10 minutos."
+            },
+            {
+                mensaje: "Hay una conversación que te está pudriendo por dentro por cobardía educada.",
+                accion: "Decila de frente, corta y sin vueltas. Después respirás."
+            },
+            {
+                mensaje: "Mirás el reloj ajeno para justificar tu quietud.",
+                accion: "Apagá la comparación y hacé una sola cosa que te devuelva respeto propio."
+            }
+        ];
+
+        let preguntaActual = "";
+
+        function renderCartas() {
+            const grilla = document.getElementById("grilla-cartas");
+            grilla.innerHTML = "";
+            for (let i = 1; i <= CARTAS.length; i++) {
+                const div = document.createElement("div");
+                div.className = "carta";
+                div.textContent = i;
+                div.onclick = () => revelar(i);
+                grilla.appendChild(div);
+            }
+        }
+
+        function mostrarToast(mensaje) {
+            let toast = document.getElementById("toast-alerta");
+            if (!toast) {
+                toast = document.createElement("div");
+                toast.id = "toast-alerta";
+                toast.className = "toast-notificacion";
+                document.body.appendChild(toast);
+            }
+            toast.textContent = mensaje;
+            toast.classList.add("mostrar");
+            setTimeout(() => toast.classList.remove("mostrar"), 2600);
+        }
+
+        function pasarAFase(n) {
+            document.querySelectorAll(".fase").forEach(f => f.classList.remove("activa"));
+            document.getElementById("fase-" + n).classList.add("activa");
+        }
+
+        function iniciarTirada() {
+            const texto = document.getElementById("intencion").value.trim();
+            if (!texto) {
+                mostrarToast("Tirame una pregunta primero.");
+                document.getElementById("intencion").focus();
+                return;
+            }
+            preguntaActual = texto;
+            pasarAFase(2);
+        }
+
+        function revelar(numeroCarta) {
+            const carta = CARTAS[numeroCarta - 1];
+            if (!carta) return;
+
+            document.getElementById("etiqueta-carta").textContent = `Carta #${numeroCarta}`;
+            document.getElementById("pregunta-reflejada").textContent = `"${preguntaActual}"`;
+            document.getElementById("mensaje-final").textContent = carta.mensaje;
+            document.getElementById("accion-final").textContent = carta.accion;
+            pasarAFase(3);
+        }
+
+        function nuevoRitual() {
+            preguntaActual = "";
+            document.getElementById("intencion").value = "";
+            pasarAFase(1);
+        }
+
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioLogueado");
+            window.location.href = "salida.html";
+        }
+
+        renderCartas();
+    </script>
+</body>
+</html>

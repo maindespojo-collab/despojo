@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Bitácora - Sicología del Despojo</title>
+    
+    <script>
+        // Verificación de seguridad
+        if (!localStorage.getItem("usuarioLogueado")) {
+            window.location.href = "salida.html";
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 20px; box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif; color: #e1e4e6;
+            min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center; 
+            background-image: linear-gradient(rgba(10, 12, 16, 0.5), rgba(10, 12, 16, 0.5)), url('tunel.jpg');
+            background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;
+            background-color: #0a0c10; padding-bottom: 95px;
+        }
+        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 24px; margin-bottom: 25px; letter-spacing: 2px; text-shadow: 2px 4px 15px rgba(0,0,0,1); }
+        
+        .contenedor-bitacora { width: 100%; max-width: 340px; }
+        #lista-registros { list-style: none; padding: 0; margin-bottom: 20px; }
+        .item-registro { 
+            padding: 10px 0; border-bottom: 1px solid rgba(196, 164, 108, 0.2); 
+            font-size: 13px; color: #cbd5e1; font-style: italic;
+            white-space: pre-line;
+        }
+        .item-registro.editando {
+            background: rgba(196, 164, 108, 0.08);
+            border-left: 2px solid #c4a46c;
+            padding-left: 8px;
+        }
+        .fecha-registro {
+            display: block;
+            font-style: normal;
+            font-size: 10px;
+            color: #c4a46c;
+            letter-spacing: 0.6px;
+            margin-bottom: 3px;
+        }
+        .acciones-item {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .btn-mini {
+            background: rgba(10, 12, 16, 0.75);
+            border: 1px solid rgba(196, 164, 108, 0.45);
+            color: #e3d3b4;
+            border-radius: 3px;
+            padding: 4px 9px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+        }
+        .btn-mini.borrar {
+            border-color: rgba(255, 107, 107, 0.5);
+            color: #ff6b6b;
+        }
+
+        #input-estado {
+            width: 100%; min-height: 110px; padding: 12px;
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid #c4a46c; color: white; border-radius: 4px;
+            box-sizing: border-box; margin-bottom: 6px;
+            font-family: 'Montserrat', sans-serif; font-size: 13px;
+            line-height: 1.45; resize: vertical; outline: none;
+        }
+        #input-estado:focus {
+            border-color: #e3d3b4;
+            background: rgba(15, 23, 42, 0.85);
+        }
+        
+        .fila-meta {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 11px; color: #c4a46c; margin-bottom: 15px;
+        }
+
+        .fila-guardar {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-guardar {
+            flex: 1; padding: 12px; background: #c4a46c;
+            border: none; color: #0a0c10; font-weight: bold; border-radius: 4px; 
+            cursor: pointer; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-guardar:active { background: #a68958; }
+        .btn-guardar:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .btn-cancelar-edicion {
+            display: none;
+            padding: 12px 14px;
+            background: rgba(10, 12, 16, 0.78);
+            border: 1px solid rgba(255, 107, 107, 0.6);
+            color: #ff6b6b;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+        .btn-cancelar-edicion.visible {
+            display: inline-block;
+        }
+
+        .btn-exportar {
+            width: 100%; padding: 11px; margin-top: 10px;
+            background: rgba(10, 12, 16, 0.72);
+            border: 1px solid #c4a46c;
+            color: #e3d3b4; font-weight: bold; border-radius: 4px;
+            cursor: pointer; text-transform: uppercase; letter-spacing: 1px;
+            font-size: 11px;
+            transition: opacity 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-exportar:active {
+            background: rgba(196, 164, 108, 0.2);
+        }
+        .btn-exportar:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        .btn-exportar.modo-on {
+            box-shadow: 0 0 14px rgba(196, 164, 108, 0.45);
+            background: rgba(196, 164, 108, 0.18);
+        }
+
+        .btn-limpiar {
+            width: 100%; padding: 11px; margin-top: 10px;
+            background: rgba(10, 12, 16, 0.72);
+            border: 1px solid rgba(255, 107, 107, 0.65);
+            color: #ff6b6b; font-weight: bold; border-radius: 4px;
+            cursor: pointer; text-transform: uppercase; letter-spacing: 1px;
+            font-size: 11px;
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.18);
+        }
+        .btn-limpiar:active {
+            background: rgba(255, 107, 107, 0.2);
+        }
+
+        .aviso-ciclo {
+            margin-top: 10px;
+            font-size: 11px;
+            color: #cbd5e1;
+            text-align: center;
+            opacity: 0.85;
+        }
+
+        /* MENÚ INFERIOR DE DOS BOTONES */
+        .menu-inferior { 
+            position: fixed; bottom: 0; left: 0; right: 0; height: 75px; 
+            background: rgba(15, 18, 22, 0.9); backdrop-filter: blur(10px); 
+            border-top: 1px solid rgba(196, 164, 108, 0.25); 
+            display: flex; justify-content: center; align-items: center; gap: 15px; padding: 0 20px; z-index: 100; 
+        }
+        .btn-nav { 
+            flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #c4a46c;
+            color: #c4a46c; padding: 12px; border-radius: 4px; text-decoration: none;
+            text-align: center; font-weight: bold; font-size: 12px; text-transform: uppercase;
+        }
+        .btn-salir-menu {
+            flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #ff6b6b;
+            color: #ff6b6b; padding: 12px; border-radius: 4px; cursor: pointer;
+            font-size: 12px; text-transform: uppercase; font-weight: bold;
+        }
+
+        /* ESTILO DEL TOAST PERSONALIZADO */
+        .toast-notificacion {
+            position: fixed;
+            top: -60px; left: 50%; transform: translateX(-50%);
+            background: rgba(10, 12, 16, 0.95);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(196, 164, 108, 0.5);
+            color: #e3d3b4; padding: 12px 20px; border-radius: 4px;
+            font-size: 13px; font-weight: 600; z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            transition: top 0.4s ease, opacity 0.4s ease;
+            opacity: 0; pointer-events: none;
+            width: 90%; max-width: 300px; text-align: center;
+        }
+        .toast-notificacion.mostrar { top: 20px; opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <h1>Bitácora</h1>
+    <div class="contenedor-bitacora">
+        <ul id="lista-registros"></ul>
+        <textarea id="input-estado" placeholder="¿Cómo te sentís hoy? Escribí sin apuro..." maxlength="260" oninput="actualizarCaracteres()"></textarea>
+        <div class="fila-meta">
+            <span id="contador-chars">0 / 260</span>
+            <span id="contador-lbl">0 / 10</span>
+        </div>
+        <div class="fila-guardar">
+            <button id="btn-registrar" class="btn-guardar" onclick="guardarRegistro()">Registrar Estado</button>
+            <button id="btn-cancelar-edicion" class="btn-cancelar-edicion" onclick="cancelarEdicion()">Cancelar</button>
+        </div>
+        <button id="btn-exportar" class="btn-exportar" onclick="exportarBitacorasJSON()" disabled>Exportar JSON · OFF</button>
+        <button id="btn-limpiar" class="btn-limpiar" onclick="limpiarTodasLasBitacoras()">Limpiar Bitácoras · ON</button>
+        <div id="aviso-ciclo" class="aviso-ciclo">Completá 10 registros para activar el cierre manual.</div>
+    </div>
+
+    <nav class="menu-inferior">
+        <a href="vestidor.html" class="btn-nav">Vestidor</a>
+        <button class="btn-salir-menu" onclick="cerrarSesion()">Salir</button>
+    </nav>
+
+    <script>
+        const LIMITE_CICLO = 10;
+        const usuario = localStorage.getItem("usuarioLogueado") || "Anónimo";
+        let bitacora = JSON.parse(localStorage.getItem(`bitacora_${usuario}`)) || [];
+        let indiceEditando = null;
+
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioLogueado");
+            window.location.href = "salida.html";
+        }
+
+        function obtenerFechaHoraActual() {
+            const ahora = new Date();
+            const fecha = new Intl.DateTimeFormat("es-AR", {
+                day: "2-digit",
+                month: "2-digit",
+                year: "2-digit"
+            }).format(ahora);
+            const hora = new Intl.DateTimeFormat("es-AR", {
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: false
+            }).format(ahora);
+            return `${fecha} · ${hora}`;
+        }
+
+        function normalizarRegistro(registro) {
+            if (typeof registro === "string") {
+                return { texto: registro, fecha: "" };
+            }
+            return {
+                texto: registro?.texto || "",
+                fecha: registro?.fecha || ""
+            };
+        }
+
+        function actualizarCaracteres() {
+            const input = document.getElementById('input-estado');
+            document.getElementById('contador-chars').textContent = `${input.value.length} / 260`;
+        }
+
+        function actualizarEstadoControles() {
+            const cicloCompleto = bitacora.length >= LIMITE_CICLO;
+            const editando = indiceEditando !== null;
+            const btnRegistrar = document.getElementById('btn-registrar');
+            const btnCancelar = document.getElementById('btn-cancelar-edicion');
+            const btnExportar = document.getElementById('btn-exportar');
+            const input = document.getElementById('input-estado');
+            const aviso = document.getElementById('aviso-ciclo');
+
+            input.disabled = cicloCompleto && !editando;
+            btnRegistrar.disabled = cicloCompleto && !editando;
+            btnRegistrar.textContent = editando ? "Guardar Cambios" : "Registrar Estado";
+            btnCancelar.classList.toggle('visible', editando);
+
+            btnExportar.disabled = !cicloCompleto;
+            btnExportar.classList.toggle('modo-on', cicloCompleto);
+            btnExportar.textContent = cicloCompleto ? "Exportar JSON · ON" : "Exportar JSON · OFF";
+
+            if (editando) {
+                aviso.textContent = `Editando registro #${indiceEditando + 1}. Guardá o cancelá.`;
+            } else if (cicloCompleto) {
+                aviso.textContent = "Ciclo de 10 completo: exportá el JSON o editá/borrá si necesitás.";
+            } else {
+                const faltan = LIMITE_CICLO - bitacora.length;
+                aviso.textContent = `Faltan ${faltan} ${faltan === 1 ? "registro" : "registros"} para activar el JSON.`;
+            }
+        }
+
+        function renderizar() {
+            const lista = document.getElementById('lista-registros');
+            lista.innerHTML = "";
+            bitacora.forEach((registro, idx) => {
+                const { texto, fecha } = normalizarRegistro(registro);
+                const li = document.createElement('li');
+                li.className = 'item-registro' + (indiceEditando === idx ? ' editando' : '');
+
+                if (fecha) {
+                    const spanFecha = document.createElement('span');
+                    spanFecha.className = 'fecha-registro';
+                    spanFecha.textContent = `#${idx + 1} · ${fecha}`;
+                    li.appendChild(spanFecha);
+                }
+
+                const spanTexto = document.createElement('span');
+                spanTexto.textContent = `• ${texto}`;
+                li.appendChild(spanTexto);
+
+                const acciones = document.createElement('div');
+                acciones.className = 'acciones-item';
+
+                const btnEditar = document.createElement('button');
+                btnEditar.className = 'btn-mini';
+                btnEditar.type = 'button';
+                btnEditar.textContent = 'Editar';
+                btnEditar.onclick = () => iniciarEdicion(idx);
+
+                const btnBorrar = document.createElement('button');
+                btnBorrar.className = 'btn-mini borrar';
+                btnBorrar.type = 'button';
+                btnBorrar.textContent = 'Borrar';
+                btnBorrar.onclick = () => borrarRegistroIndividual(idx);
+
+                acciones.appendChild(btnEditar);
+                acciones.appendChild(btnBorrar);
+                li.appendChild(acciones);
+
+                lista.appendChild(li);
+            });
+            document.getElementById('contador-lbl').textContent = `${bitacora.length} / ${LIMITE_CICLO}`;
+            actualizarEstadoControles();
+        }
+
+        function iniciarEdicion(idx) {
+            const reg = normalizarRegistro(bitacora[idx]);
+            indiceEditando = idx;
+            const input = document.getElementById('input-estado');
+            input.disabled = false;
+            input.value = reg.texto;
+            input.focus();
+            actualizarCaracteres();
+            renderizar();
+        }
+
+        function cancelarEdicion() {
+            indiceEditando = null;
+            const input = document.getElementById('input-estado');
+            input.value = "";
+            actualizarCaracteres();
+            renderizar();
+        }
+
+        function borrarRegistroIndividual(idx) {
+            if (!confirm(`¿Borrar el registro #${idx + 1}?`)) return;
+            bitacora.splice(idx, 1);
+            if (indiceEditando === idx) {
+                indiceEditando = null;
+                document.getElementById('input-estado').value = "";
+                actualizarCaracteres();
+            } else if (indiceEditando !== null && idx < indiceEditando) {
+                indiceEditando -= 1;
+            }
+            localStorage.setItem(`bitacora_${usuario}`, JSON.stringify(bitacora));
+            renderizar();
+            mostrarToast("Registro eliminado.");
+        }
+
+        function mostrarToast(mensaje) {
+            let toast = document.getElementById('toast-alerta');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'toast-alerta';
+                toast.className = 'toast-notificacion';
+                document.body.appendChild(toast);
+            }
+            toast.textContent = mensaje;
+            toast.classList.add('mostrar');
+            setTimeout(() => {
+                toast.classList.remove('mostrar');
+            }, 3000);
+        }
+
+        function obtenerTodasLasBitacoras() {
+            const resultado = {};
+            for (let i = 0; i < localStorage.length; i++) {
+                const clave = localStorage.key(i);
+                if (clave && clave.startsWith("bitacora_")) {
+                    const userKey = clave.replace("bitacora_", "");
+                    try {
+                        const arr = JSON.parse(localStorage.getItem(clave)) || [];
+                        resultado[userKey] = arr.map(normalizarRegistro);
+                    } catch {
+                        resultado[userKey] = [];
+                    }
+                }
+            }
+            return resultado;
+        }
+
+        function exportarBitacorasJSON() {
+            if (bitacora.length < LIMITE_CICLO) return;
+
+            const todas = obtenerTodasLasBitacoras();
+            const payload = {
+                app: "Sicología del Despojo",
+                exportadoEn: new Date().toISOString(),
+                usuarioActual: usuario,
+                bitacoras: todas
+            };
+
+            const jsonStr = JSON.stringify(payload, null, 2);
+            const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+
+            const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `bitacora_despojo_${stamp}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            mostrarToast("JSON descargado en Descargas.");
+        }
+
+        function limpiarTodasLasBitacoras() {
+            const confirma = confirm("¿Seguro que querés borrar todas las bitácoras guardadas en este dispositivo?");
+            if (!confirma) return;
+
+            const clavesABorrar = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const clave = localStorage.key(i);
+                if (clave && clave.startsWith("bitacora_")) {
+                    clavesABorrar.push(clave);
+                }
+            }
+            clavesABorrar.forEach(clave => localStorage.removeItem(clave));
+
+            bitacora = [];
+            indiceEditando = null;
+            document.getElementById('input-estado').value = "";
+            actualizarCaracteres();
+            renderizar();
+            mostrarToast("Todas las bitácoras fueron eliminadas.");
+        }
+
+        function guardarRegistro() {
+            const input = document.getElementById('input-estado');
+            const valor = input.value.trim();
+            if (valor === "") return;
+
+            if (indiceEditando !== null) {
+                const anterior = normalizarRegistro(bitacora[indiceEditando]);
+                bitacora[indiceEditando] = {
+                    texto: valor,
+                    fecha: anterior.fecha || obtenerFechaHoraActual()
+                };
+                indiceEditando = null;
+                localStorage.setItem(`bitacora_${usuario}`, JSON.stringify(bitacora));
+                input.value = "";
+                actualizarCaracteres();
+                renderizar();
+                mostrarToast("Registro actualizado.");
+                return;
+            }
+
+            if (bitacora.length >= LIMITE_CICLO) return;
+
+            bitacora.push({
+                texto: valor,
+                fecha: obtenerFechaHoraActual()
+            });
+            localStorage.setItem(`bitacora_${usuario}`, JSON.stringify(bitacora));
+            input.value = "";
+            actualizarCaracteres();
+            renderizar();
+
+            if (bitacora.length >= LIMITE_CICLO) {
+                mostrarToast("Llegaste a 10. Exportá el JSON cuando quieras.");
+            }
+        }
+        renderizar();
+        actualizarCaracteres();
+    </script>
+</body>
+</html>

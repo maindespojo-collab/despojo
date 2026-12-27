@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" type="image/png" href="icono.png">
+    <link rel="apple-touch-icon" href="icono.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <script>
+        if (!localStorage.getItem("usuarioLogueado")) {
+            window.location.href = "index.html";
+        }
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sicología del Despojo - Vestidor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            min-height: 100dvh;
+            margin: 0;
+            padding: 0;
+            background-color: #0a0c10;
+            overflow-x: hidden;
+        }
+
+        body {
+            position: relative;
+            padding: calc(env(safe-area-inset-top) + 22px) 16px calc(env(safe-area-inset-bottom) + 28px);
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            color: #e1e4e6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* Idéntico al index.html */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to bottom, #0a0c10 0%, rgba(10, 12, 16, 0.35) 22%, rgba(10, 12, 16, 0.35) 78%, #0a0c10 100%),
+                url('tunel.jpg');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        h1, .subtitulo, .grilla-habitaciones, .barra-salida {
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #c4a46c;
+            font-size: 24px;
+            margin: 0 0 4px;
+            letter-spacing: 2px;
+            text-shadow: 2px 4px 15px rgba(0, 0, 0, 1);
+        }
+
+        .subtitulo {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #e3d3b4;
+            margin-bottom: 18px;
+            text-shadow: 1px 2px 8px rgba(0, 0, 0, 1);
+        }
+
+        .grilla-habitaciones {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            width: 100%;
+            max-width: 340px;
+            margin-bottom: 20px;
+        }
+
+        .icono-habitacion {
+            background: rgba(10, 12, 16, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(196, 164, 108, 0.3);
+            border-radius: 6px;
+            padding: 15px 10px;
+            color: #e3d3b4;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 52px;
+            box-sizing: border-box;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.55);
+            transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+        }
+
+        .icono-habitacion:active {
+            transform: scale(0.96);
+            background: rgba(10, 12, 16, 0.92);
+            border-color: #c4a46c;
+        }
+
+        .icono-habitacion p {
+            margin: 0;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            line-height: 1.25;
+        }
+
+        .barra-salida {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-salir {
+            padding: 11px 26px;
+            background: rgba(10, 12, 16, 0.72);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 107, 107, 0.45);
+            color: #ff6b6b;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.55);
+        }
+
+        .btn-salir:active {
+            background: rgba(255, 107, 107, 0.2);
+            transform: scale(0.96);
+            border-color: #ff6b6b;
+        }
+
+        .estado-sesion {
+            font-size: 11px;
+            color: rgba(227, 211, 180, 0.75);
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>El Vestidor</h1>
+    <div class="subtitulo">Seleccioná un espacio de memoria</div>
+
+    <div class="grilla-habitaciones">
+        <a href="habitacion.html" class="icono-habitacion"><p>La Habitación</p></a>
+        <a href="silla.html" class="icono-habitacion"><p>Silla Vacía</p></a>
+        <a href="ellibro.html" class="icono-habitacion"><p>Respuestas del Universo</p></a>
+        <a href="refugio.html" class="icono-habitacion"><p>El Refugio</p></a>
+        <a href="bitacora.html" class="icono-habitacion"><p>Bitácora</p></a>
+        <a href="eclipse.html" class="icono-habitacion"><p>Chat Eclipse</p></a>
+        <a href="jardin.html" class="icono-habitacion"><p>Jardín Cenizas</p></a>
+        <a href="oraculo.html" class="icono-habitacion"><p>El Oráculo</p></a>
+        <a href="alquimia.html" class="icono-habitacion"><p>Taller de Alquimia</p></a>
+    </div>
+
+    <div class="barra-salida">
+        <button type="button" class="btn-salir" onclick="cerrarSesion()">Salir</button>
+        <div id="estado-sesion" class="estado-sesion"></div>
+    </div>
+
+    <script>
+        const usuarioLogueado = localStorage.getItem("usuarioLogueado");
+        const elEstado = document.getElementById("estado-sesion");
+        if (usuarioLogueado && elEstado) {
+            elEstado.textContent = `Sesión: ${usuarioLogueado}`;
+        }
+
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioLogueado");
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>
