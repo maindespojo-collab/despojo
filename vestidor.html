@@ -3,13 +3,15 @@
 <head>
     <link rel="icon" type="image/png" href="icono.png">
     <link rel="apple-touch-icon" href="icono.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0c10">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <script>
         if (!localStorage.getItem("usuarioLogueado")) {
-            window.location.href = "index.html";
+            window.location.replace("index.html");
         }
     </script>
 
@@ -28,7 +30,7 @@
 
         body {
             position: relative;
-            padding: calc(env(safe-area-inset-top) + 22px) 16px calc(env(safe-area-inset-bottom) + 28px);
+            padding: calc(env(safe-area-inset-top) + 22px) 16px calc(env(safe-area-inset-bottom) + 32px);
             box-sizing: border-box;
             font-family: 'Montserrat', sans-serif;
             color: #e1e4e6;
@@ -54,7 +56,7 @@
             pointer-events: none;
         }
 
-        h1, .subtitulo, .grilla-habitaciones, .barra-salida {
+        h1, .subtitulo, .estado-sesion, .grilla-habitaciones, .barra-salida, .banner-crisis-vestidor {
             position: relative;
             z-index: 2;
         }
@@ -73,8 +75,36 @@
             text-transform: uppercase;
             letter-spacing: 2px;
             color: #e3d3b4;
-            margin-bottom: 18px;
+            margin-bottom: 12px;
             text-shadow: 1px 2px 8px rgba(0, 0, 0, 1);
+        }
+
+        .estado-sesion {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 14px;
+            margin-bottom: 16px;
+            border-radius: 999px;
+            background: rgba(10, 12, 16, 0.78);
+            border: 1px solid rgba(196, 164, 108, 0.5);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #f3e5c8;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), 0 0 12px rgba(196, 164, 108, 0.16);
+        }
+
+        .estado-sesion::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ffd166;
+            box-shadow: 0 0 8px rgba(255, 209, 102, 0.85);
+            flex-shrink: 0;
         }
 
         .grilla-habitaciones {
@@ -83,7 +113,11 @@
             gap: 10px;
             width: 100%;
             max-width: 340px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
+        }
+
+        .grilla-habitaciones .icono-habitacion:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
         }
 
         .icono-habitacion {
@@ -92,13 +126,15 @@
             -webkit-backdrop-filter: blur(6px);
             border: 1px solid rgba(196, 164, 108, 0.3);
             border-radius: 6px;
-            padding: 15px 10px;
+            padding: 14px 10px;
             color: #e3d3b4;
             text-decoration: none;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 52px;
+            gap: 4px;
+            min-height: 54px;
             box-sizing: border-box;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.55);
             transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
@@ -119,11 +155,20 @@
             line-height: 1.25;
         }
 
+        .badge-rastro {
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            color: #ffd166;
+            opacity: 0.92;
+        }
+
         .barra-salida {
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 8px;
+            margin-bottom: 14px;
         }
 
         .btn-salir {
@@ -149,19 +194,68 @@
             border-color: #ff6b6b;
         }
 
-        .estado-sesion {
+        /* Banner visible sí o sí en el vestidor */
+        .banner-crisis-vestidor {
+            width: 100%;
+            max-width: 340px;
+            overflow: hidden;
+            white-space: nowrap;
             font-size: 11px;
-            color: rgba(227, 211, 180, 0.75);
-            letter-spacing: 0.5px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            color: #e3d3b4;
+            background: rgba(10, 12, 16, 0.65);
+            border: 1px solid rgba(196, 164, 108, 0.28);
+            border-radius: 999px;
+            padding: 7px 0;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+        }
+        .banner-crisis-vestidor .track {
+            display: flex;
+            width: max-content;
+            animation: vestidorCrisisMarquee 20s linear infinite;
+        }
+        .banner-crisis-vestidor .grupo {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .banner-crisis-vestidor .item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding-right: 24px;
+        }
+        .banner-crisis-vestidor .sep {
+            color: rgba(196, 164, 108, 0.6);
+            padding-right: 24px;
+        }
+        .banner-crisis-vestidor .crisis {
+            color: #ffd166;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .banner-crisis-vestidor a {
+            color: #ff5c5c;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        @keyframes vestidorCrisisMarquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
         }
     </style>
 </head>
 <body>
     <h1>El Vestidor</h1>
-    <div class="subtitulo">Seleccioná un espacio de memoria</div>
+    <div class="subtitulo">Empezá a caminar tu propio barro</div>
+    <div id="estado-sesion" class="estado-sesion"></div>
 
     <div class="grilla-habitaciones">
-        <a href="habitacion.html" class="icono-habitacion"><p>La Habitación</p></a>
+        <a href="habitacion.html" class="icono-habitacion">
+            <p>La Habitación</p>
+            <span id="rastro-habitacion" class="badge-rastro"></span>
+        </a>
         <a href="silla.html" class="icono-habitacion"><p>Silla Vacía</p></a>
         <a href="ellibro.html" class="icono-habitacion"><p>Respuestas del Universo</p></a>
         <a href="refugio.html" class="icono-habitacion"><p>El Refugio</p></a>
@@ -169,24 +263,63 @@
         <a href="eclipse.html" class="icono-habitacion"><p>Chat Eclipse</p></a>
         <a href="jardin.html" class="icono-habitacion"><p>Jardín Cenizas</p></a>
         <a href="oraculo.html" class="icono-habitacion"><p>El Oráculo</p></a>
-        <a href="alquimia.html" class="icono-habitacion"><p>Taller de Alquimia</p></a>
+        <a href="alquimia.html" class="icono-habitacion">
+            <p>Taller de Alquimia</p>
+            <span id="rastro-alquimia" class="badge-rastro"></span>
+        </a>
     </div>
 
     <div class="barra-salida">
         <button type="button" class="btn-salir" onclick="cerrarSesion()">Salir</button>
-        <div id="estado-sesion" class="estado-sesion"></div>
+    </div>
+
+    <div class="banner-crisis-vestidor" aria-label="Aviso de soporte ante crisis">
+        <div class="track">
+            <div class="grupo">
+                <span class="item">
+                    Ante cualquier <span class="crisis">crisis</span> dirigirse a
+                    <a href="soporte.html">SOPORTE</a>
+                </span>
+                <span class="sep" aria-hidden="true">·</span>
+            </div>
+            <div class="grupo" aria-hidden="true">
+                <span class="item">
+                    Ante cualquier <span class="crisis">crisis</span> dirigirse a
+                    <a href="soporte.html">SOPORTE</a>
+                </span>
+                <span class="sep">·</span>
+            </div>
+        </div>
     </div>
 
     <script>
         const usuarioLogueado = localStorage.getItem("usuarioLogueado");
         const elEstado = document.getElementById("estado-sesion");
-        if (usuarioLogueado && elEstado) {
-            elEstado.textContent = `Sesión: ${usuarioLogueado}`;
+        if (elEstado) {
+            elEstado.textContent = `Sesión: ${usuarioLogueado || "Invitado"}`;
+        }
+
+        const fragmentosActivos = JSON.parse(localStorage.getItem(`fragmentos_${usuarioLogueado || "Anónimo"}`) || "[]");
+        const elHabitacion = document.getElementById("rastro-habitacion");
+        if (elHabitacion && fragmentosActivos.length > 0) {
+            elHabitacion.textContent = `${fragmentosActivos.length} fragmento${fragmentosActivos.length === 1 ? "" : "s"}`;
+        }
+
+        const obrasLegado = JSON.parse(localStorage.getItem("alquimia_legado") || "[]");
+        const elAlquimia = document.getElementById("rastro-alquimia");
+        if (elAlquimia && obrasLegado.length > 0) {
+            elAlquimia.textContent = `${obrasLegado.length} obra${obrasLegado.length === 1 ? "" : "s"} en legado`;
         }
 
         function cerrarSesion() {
             localStorage.removeItem("usuarioLogueado");
-            window.location.href = "index.html";
+            window.location.href = "salida.html";
+        }
+
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("service-worker.js").catch(() => {});
+            });
         }
     </script>
 </body>

@@ -1,0 +1,41 @@
+{
+  "name": "Despojo",
+  "short_name": "Despojo",
+  "description": "Espacio de trabajo, guardia, salida y soporte — Despojo.",
+  "start_url": "/despojo/vestidor.html",
+  "scope": "/despojo/",
+  "display": "standalone",
+  "background_color": "#0e1116",
+  "theme_color": "#161b22",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/despojo/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/despojo/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Vestidor",
+      "short_name": "Vestidor",
+      "description": "Abrir el vestidor y la guardia",
+      "url": "/despojo/vestidor.html",
+      "icons": [{ "src": "/despojo/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Soporte",
+      "short_name": "Soporte",
+      "description": "Ir directo a soporte",
+      "url": "/despojo/soporte.html",
+      "icons": [{ "src": "/despojo/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

@@ -1,85 +1,102 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <link rel="icon" type="image/png" href="icono.png">
+    <link rel="apple-touch-icon" href="icono.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0c10">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Podcast - Sicología del Despojo</title>
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>El Refugio - Sicología del Despojo</title>
+
     <script>
-        // Verificación de seguridad (Patovica) - Redirige directo a index.html
         if (!localStorage.getItem("usuarioLogueado")) {
-            window.location.href = "index.html";
+            window.location.replace("index.html");
         }
     </script>
 
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
     <style>
         body {
-            margin: 0; padding: 20px; box-sizing: border-box;
-            font-family: 'Montserrat', sans-serif; color: #e1e4e6;
-            min-height: 100vh; display: flex; flex-direction: column;
-            align-items: center; justify-content: flex-start;
-            background-image: linear-gradient(rgba(10, 12, 16, 0.65), rgba(10, 12, 16, 0.65)), url('tunel.jpg');
-            background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;
-            background-color: #0a0c10; text-align: center;
-            padding-bottom: 110px;
+            margin: 0;
+            padding: calc(env(safe-area-inset-top) + 20px) 20px 158px;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            color: #e1e4e6;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            background-image: linear-gradient(rgba(10, 12, 16, 0.65), rgba(10, 12, 16, 0.72)), url('tunel.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-color: #0a0c10;
+            text-align: center;
         }
-        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 24px; margin-top: 20px; margin-bottom: 15px; letter-spacing: 2px; text-shadow: 2px 4px 15px rgba(0,0,0,1); }
-        
+        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 24px; margin: 12px 0 14px; letter-spacing: 2px; text-shadow: 2px 4px 15px rgba(0,0,0,1); }
+
         /* BANNER DE BIENVENIDA */
         .banner-frase {
-            background: rgba(196, 164, 108, 0.1);
+            background: rgba(196, 164, 108, 0.12);
             border-left: 3px solid #c4a46c;
             border-right: 3px solid #c4a46c;
-            padding: 15px;
-            margin-bottom: 30px;
+            padding: 14px;
+            margin-bottom: 24px;
             max-width: 340px;
             border-radius: 4px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.35);
         }
         .banner-frase p {
             margin: 0;
             font-size: 13px;
             font-style: italic;
-            color: #c4a46c;
+            color: #e3d3b4;
             line-height: 1.5;
         }
 
-        .grid-zen { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 350px; }
-        
+        .grid-zen { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 350px; }
+
         /* TARJETA DE AUDIO */
         .tarjeta-sonido {
-            background: rgba(30, 41, 59, 0.7);
-            border: 1px solid #c4a46c; color: #e2e8f0; border-radius: 8px;
-            padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            background: rgba(20, 28, 40, 0.78);
+            backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(196, 164, 108, 0.65); color: #e2e8f0; border-radius: 8px;
+            padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.45);
         }
-        .info-sonido { font-family: 'Cinzel', serif; font-size: 15px; display: flex; align-items: center; gap: 8px; color: #fff; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
-        
+        .info-sonido { font-family: 'Cinzel', serif; font-size: 14px; display: flex; align-items: center; gap: 8px; color: #fff; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+
         /* CONTROLES */
-        .controles-fila { display: flex; align-items: center; gap: 15px; width: 100%; justify-content: center; margin-bottom: 2px; }
-        
+        .controles-fila { display: flex; align-items: center; gap: 14px; width: 100%; justify-content: center; }
+
         .btn-reproductor {
-            background: #c4a46c; border: none; color: #0a0c10; font-size: 12px; font-weight: bold;
-            padding: 8px 20px; border-radius: 4px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px;
+            background: #c4a46c; border: none; color: #0a0c10; font-size: 11px; font-weight: 700;
+            padding: 9px 18px; border-radius: 4px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px;
             transition: all 0.2s ease;
         }
-        .btn-reproductor:active { background: #a68958; }
-        
+        .btn-reproductor:active { background: #a68958; transform: scale(0.97); }
+
         /* BARRA DE VOLUMEN */
-        .control-volumen { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #c4a46c; }
+        .control-volumen { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #c4a46c; }
         .control-volumen input[type=range] {
-            -webkit-appearance: none; width: 80px; background: rgba(255,255,255,0.2); height: 4px; border-radius: 2px; outline: none;
+            -webkit-appearance: none; width: 84px; background: rgba(255,255,255,0.22); height: 4px; border-radius: 2px; outline: none;
         }
         .control-volumen input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none; appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #c4a46c; cursor: pointer;
+            -webkit-appearance: none; appearance: none; width: 13px; height: 13px; border-radius: 50%; background: #c4a46c; cursor: pointer;
         }
 
         /* CUADRO FLOTANTE (ROSTRO RECITANDO) */
         .modal-recitadora {
             position: fixed;
             inset: 0;
-            background: rgba(5, 7, 10, 0.86);
+            background: rgba(5, 7, 10, 0.88);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             display: none;
@@ -88,9 +105,7 @@
             padding: 20px;
             z-index: 250;
         }
-        .modal-recitadora.activo {
-            display: flex;
-        }
+        .modal-recitadora.activo { display: flex; }
         .cuadro-flotante {
             width: 100%;
             max-width: 340px;
@@ -105,21 +120,18 @@
             gap: 12px;
         }
         .marco-rostro {
-            width: 190px;
-            height: 190px;
+            width: 180px;
+            height: 180px;
             border-radius: 50%;
             overflow: hidden;
             border: 2px solid #c4a46c;
             box-shadow: 0 0 24px rgba(196, 164, 108, 0.35);
-            position: relative;
             background: #0a0c10;
         }
         .marco-rostro img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transform: scale(1);
-            transition: transform 0.6s ease;
         }
         .marco-rostro.recitando img {
             animation: respirarRostro 3.6s ease-in-out infinite;
@@ -151,11 +163,23 @@
             justify-content: center;
             margin-top: 4px;
         }
+        .btn-pausar-modal {
+            background: rgba(196, 164, 108, 0.16);
+            border: 1px solid #c4a46c;
+            color: #e3d3b4;
+            padding: 8px 14px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
         .btn-cerrar-modal {
             background: transparent;
             border: 1px solid #ff6b6b;
             color: #ff6b6b;
-            padding: 8px 18px;
+            padding: 8px 14px;
             border-radius: 4px;
             font-size: 11px;
             font-weight: 700;
@@ -164,32 +188,58 @@
             cursor: pointer;
         }
 
-        /* MENÚ INFERIOR */
-        .menu-inferior { 
-            position: fixed; bottom: 0; left: 0; right: 0; height: 75px; 
-            background: rgba(15, 18, 22, 0.95); backdrop-filter: blur(10px); 
-            border-top: 1px solid rgba(196, 164, 108, 0.25); 
-            display: flex; justify-content: center; align-items: center; gap: 15px; padding: 0 20px; z-index: 100; 
+        /* BANNER DE CRISIS FIJO ARRIBA DEL MENÚ */
+        .banner-crisis-fijo {
+            position: fixed;
+            bottom: calc(env(safe-area-inset-bottom) + 84px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 340px;
+            z-index: 110;
+            background: rgba(10, 12, 16, 0.88);
+            border: 1px solid rgba(196, 164, 108, 0.35);
+            border-radius: 999px;
+            padding: 7px 14px;
+            box-sizing: border-box;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.7px;
+            color: #e3d3b4;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
         }
-        .btn-nav { flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #c4a46c; color: #c4a46c; padding: 12px; border-radius: 4px; text-decoration: none; text-align: center; font-weight: bold; font-size: 12px; text-transform: uppercase; }
-        .btn-salir-menu { flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #ff6b6b; color: #ff6b6b; padding: 12px; border-radius: 4px; cursor: pointer; font-size: 12px; text-transform: uppercase; font-weight: bold; }
+        .banner-crisis-fijo .crisis { color: #ffd166; font-weight: 700; text-transform: uppercase; }
+        .banner-crisis-fijo a { color: #ff5c5c; font-weight: 700; text-decoration: underline; }
+
+        /* MENÚ INFERIOR */
+        .menu-inferior {
+            position: fixed; bottom: 0; left: 0; right: 0; height: 72px;
+            background: rgba(15, 18, 22, 0.95); backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(196, 164, 108, 0.25);
+            display: flex; justify-content: center; align-items: center; gap: 12px;
+            padding: 0 18px env(safe-area-inset-bottom); z-index: 100;
+        }
+        .btn-nav { flex: 1; max-width: 150px; background: rgba(10, 12, 16, 0.75); border: 1px solid #c4a46c; color: #c4a46c; padding: 12px; border-radius: 4px; text-decoration: none; text-align: center; font-weight: bold; font-size: 11px; text-transform: uppercase; }
+        .btn-salir-menu { flex: 1; max-width: 150px; background: rgba(10, 12, 16, 0.75); border: 1px solid #ff6b6b; color: #ff6b6b; padding: 12px; border-radius: 4px; cursor: pointer; font-size: 11px; text-transform: uppercase; font-weight: bold; }
     </style>
 </head>
 <body>
 
-    <h1>Audios de Introspección</h1>
-    
+    <h1>El Refugio</h1>
+
     <div class="banner-frase">
         <p>"Despojarse no es quedarse sin nada, es vaciarse de lo que sobra para hacer espacio a lo que verdaderamente importa."</p>
     </div>
-    
+
     <div class="grid-zen">
-        <!-- CAPÍTULO 1 -->
         <div class="tarjeta-sonido">
             <div class="info-sonido">🎙️ 1. El Ruido de Fondo</div>
             <audio id="audio-cap1" src="capitulo1.mp3"></audio>
             <div class="controles-fila">
-                <button class="btn-reproductor" id="btn-cap1" onclick="alternarSonido('cap1')">Escuchar</button>
+                <button type="button" class="btn-reproductor" id="btn-cap1" onclick="alternarSonido('cap1')">Escuchar</button>
                 <div class="control-volumen">
                     <span>🔈</span>
                     <input type="range" min="0" max="1" step="0.1" value="0.7" oninput="cambiarVolumen('cap1', this.value)">
@@ -198,12 +248,11 @@
             </div>
         </div>
 
-        <!-- CAPÍTULO 2 -->
         <div class="tarjeta-sonido">
             <div class="info-sonido">🎙️ 2. El Arte de la Poda</div>
             <audio id="audio-cap2" src="capitulo2.mp3"></audio>
             <div class="controles-fila">
-                <button class="btn-reproductor" id="btn-cap2" onclick="alternarSonido('cap2')">Escuchar</button>
+                <button type="button" class="btn-reproductor" id="btn-cap2" onclick="alternarSonido('cap2')">Escuchar</button>
                 <div class="control-volumen">
                     <span>🔈</span>
                     <input type="range" min="0" max="1" step="0.1" value="0.7" oninput="cambiarVolumen('cap2', this.value)">
@@ -212,12 +261,11 @@
             </div>
         </div>
 
-        <!-- CAPÍTULO 3 -->
         <div class="tarjeta-sonido">
             <div class="info-sonido">🎙️ 3. La Trampa de la Acumulación</div>
             <audio id="audio-cap3" src="capitulo3.mp3"></audio>
             <div class="controles-fila">
-                <button class="btn-reproductor" id="btn-cap3" onclick="alternarSonido('cap3')">Escuchar</button>
+                <button type="button" class="btn-reproductor" id="btn-cap3" onclick="alternarSonido('cap3')">Escuchar</button>
                 <div class="control-volumen">
                     <span>🔈</span>
                     <input type="range" min="0" max="1" step="0.1" value="0.7" oninput="cambiarVolumen('cap3', this.value)">
@@ -226,12 +274,11 @@
             </div>
         </div>
 
-        <!-- CAPÍTULO 4 -->
         <div class="tarjeta-sonido">
             <div class="info-sonido">🎙️ 4. Habitar tu Propio Vacío</div>
             <audio id="audio-cap4" src="capitulo4.mp3"></audio>
             <div class="controles-fila">
-                <button class="btn-reproductor" id="btn-cap4" onclick="alternarSonido('cap4')">Escuchar</button>
+                <button type="button" class="btn-reproductor" id="btn-cap4" onclick="alternarSonido('cap4')">Escuchar</button>
                 <div class="control-volumen">
                     <span>🔈</span>
                     <input type="range" min="0" max="1" step="0.1" value="0.7" oninput="cambiarVolumen('cap4', this.value)">
@@ -240,12 +287,11 @@
             </div>
         </div>
 
-        <!-- CAPÍTULO 5 -->
         <div class="tarjeta-sonido">
             <div class="info-sonido">🎙️ 5. Caminar Liviano</div>
             <audio id="audio-cap5" src="capitulo5.mp3"></audio>
             <div class="controles-fila">
-                <button class="btn-reproductor" id="btn-cap5" onclick="alternarSonido('cap5')">Escuchar</button>
+                <button type="button" class="btn-reproductor" id="btn-cap5" onclick="alternarSonido('cap5')">Escuchar</button>
                 <div class="control-volumen">
                     <span>🔈</span>
                     <input type="range" min="0" max="1" step="0.1" value="0.7" oninput="cambiarVolumen('cap5', this.value)">
@@ -259,47 +305,37 @@
     <div id="modal-recitadora" class="modal-recitadora" onclick="cerrarDesdeFondo(event)">
         <div class="cuadro-flotante">
             <div id="marco-rostro" class="marco-rostro">
-                <!-- Reemplazá mujer_recitando.jpg por tu imagen local del rostro -->
                 <img id="img-recitadora" src="eclipse.jpg" alt="Voz que recita el capítulo">
             </div>
             <div id="titulo-recitado" class="titulo-recitado">Capítulo</div>
             <p id="extracto-recitado" class="extracto-recitado"></p>
             <div class="acciones-modal">
-                <button class="btn-cerrar-modal" onclick="detenerTodo()">Detener y cerrar</button>
+                <button type="button" id="btn-pausar-modal" class="btn-pausar-modal" onclick="alternarPausaModal()">Pausar</button>
+                <button type="button" class="btn-cerrar-modal" onclick="detenerTodo()">Detener y cerrar</button>
             </div>
         </div>
     </div>
 
+    <div class="banner-crisis-fijo" aria-label="Aviso de soporte ante crisis">
+        Ante cualquier <span class="crisis">crisis</span> dirigirse a <a href="soporte.html">SOPORTE</a>
+    </div>
+
     <nav class="menu-inferior">
         <a href="vestidor.html" class="btn-nav">Vestidor</a>
-        <button class="btn-salir-menu" onclick="cerrarSesion()">Salir</button>
+        <button type="button" class="btn-salir-menu" onclick="cerrarSesion()">Salir</button>
     </nav>
 
     <script>
         const CAPITULOS_INFO = {
-            cap1: {
-                titulo: "1. El Ruido de Fondo",
-                texto: "A veces no es el silencio lo que asusta, sino el zumbido constante de lo que nunca apagaste."
-            },
-            cap2: {
-                titulo: "2. El Arte de la Poda",
-                texto: "Podar no es traicionar la planta; es devolverle fuerza a lo que todavía tiene raíz."
-            },
-            cap3: {
-                titulo: "3. La Trampa de la Acumulación",
-                texto: "Guardamos nombres, culpas y promesas viejas creyendo que nos protegen, cuando solo nos frenan."
-            },
-            cap4: {
-                titulo: "4. Habitar tu Propio Vacío",
-                texto: "El vacío no es carencia: es el claro donde por fin podés escuchar tu propia respiración."
-            },
-            cap5: {
-                titulo: "5. Caminar Liviano",
-                texto: "Soltar lo que ya cumplió su tiempo no borra el camino; te deja avanzar sin arrastrarlo."
-            }
+            cap1: { titulo: "1. El Ruido de Fondo", texto: "A veces no es el silencio lo que asusta, sino el zumbido constante de lo que nunca apagaste." },
+            cap2: { titulo: "2. El Arte de la Poda", texto: "Podar no es traicionar la planta; es devolverle fuerza a lo que todavía tiene raíz." },
+            cap3: { titulo: "3. La Trampa de la Acumulación", texto: "Guardamos nombres, culpas y promesas viejas creyendo que nos protegen, cuando solo nos frenan." },
+            cap4: { titulo: "4. Habitar tu Propio Vacío", texto: "El vacío no es carencia: es el claro donde por fin podés escuchar tu propia respiración." },
+            cap5: { titulo: "5. Caminar Liviano", texto: "Soltar lo que ya cumplió su tiempo no borra el camino; te deja avanzar sin arrastrarlo." }
         };
 
         let capituloActivo = null;
+        let pausado = false;
 
         window.addEventListener("DOMContentLoaded", () => {
             document.querySelectorAll("audio").forEach((aud) => {
@@ -312,10 +348,10 @@
             });
         });
 
-        function cerrarSesion() { 
+        function cerrarSesion() {
             detenerTodo();
-            localStorage.removeItem("usuarioLogueado"); 
-            window.location.href = "index.html"; 
+            localStorage.removeItem("usuarioLogueado");
+            window.location.href = "salida.html";
         }
 
         function resetearBoton(id) {
@@ -332,21 +368,21 @@
             document.getElementById("titulo-recitado").textContent = info.titulo;
             document.getElementById("extracto-recitado").textContent = `"${info.texto}"`;
             document.getElementById("marco-rostro").classList.add("recitando");
+            document.getElementById("btn-pausar-modal").textContent = "Pausar";
             document.getElementById("modal-recitadora").classList.add("activo");
         }
 
         function cerrarModal() {
             document.getElementById("modal-recitadora").classList.remove("activo");
             document.getElementById("marco-rostro").classList.remove("recitando");
+            pausado = false;
             if ("speechSynthesis" in window) {
                 window.speechSynthesis.cancel();
             }
         }
 
         function cerrarDesdeFondo(e) {
-            if (e.target.id === "modal-recitadora") {
-                detenerTodo();
-            }
+            if (e.target.id === "modal-recitadora") detenerTodo();
         }
 
         function detenerTodo() {
@@ -359,11 +395,37 @@
             cerrarModal();
         }
 
+        function alternarPausaModal() {
+            if (!capituloActivo) return;
+            const aud = document.getElementById(`audio-${capituloActivo}`);
+            const btnPausa = document.getElementById("btn-pausar-modal");
+            const marco = document.getElementById("marco-rostro");
+
+            if (!pausado) {
+                aud.pause();
+                if ("speechSynthesis" in window && window.speechSynthesis.speaking) {
+                    window.speechSynthesis.pause();
+                }
+                marco.classList.remove("recitando");
+                btnPausa.textContent = "Reanudar";
+                pausado = true;
+            } else {
+                if ("speechSynthesis" in window && window.speechSynthesis.paused) {
+                    window.speechSynthesis.resume();
+                } else {
+                    aud.play().catch(() => {});
+                }
+                marco.classList.add("recitando");
+                btnPausa.textContent = "Pausar";
+                pausado = false;
+            }
+        }
+
         function alternarSonido(id) {
             const elementoAudio = document.getElementById(`audio-${id}`);
             const boton = document.getElementById(`btn-${id}`);
 
-            if (capituloActivo === id && (!elementoAudio.paused || ("speechSynthesis" in window && window.speechSynthesis.speaking))) {
+            if (capituloActivo === id) {
                 detenerTodo();
                 return;
             }
@@ -379,12 +441,15 @@
             const promesa = elementoAudio.play();
             if (promesa && typeof promesa.catch === "function") {
                 promesa.catch(() => {
-                    // Si el MP3 local no está en la carpeta, recita el extracto con voz local es-AR
                     const info = CAPITULOS_INFO[id];
                     if (info && "speechSynthesis" in window) {
                         const utter = new SpeechSynthesisUtterance(info.texto);
                         utter.lang = "es-AR";
                         utter.onend = () => {
+                            resetearBoton(id);
+                            cerrarModal();
+                        };
+                        utter.onerror = () => {
                             resetearBoton(id);
                             cerrarModal();
                         };
@@ -397,6 +462,12 @@
         function cambiarVolumen(id, valor) {
             const elementoAudio = document.getElementById(`audio-${id}`);
             elementoAudio.volume = valor;
+        }
+
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("service-worker.js").catch(() => {});
+            });
         }
     </script>
 </body>

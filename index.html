@@ -3,6 +3,8 @@
 <head>
     <link rel="icon" type="image/png" href="icono.png">
     <link rel="apple-touch-icon" href="icono.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0c10">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -22,7 +24,7 @@
 
         body {
             position: relative;
-            padding: calc(env(safe-area-inset-top) + 64px) 24px 84px;
+            padding: calc(env(safe-area-inset-top) + 64px) 24px 86px;
             box-sizing: border-box;
             font-family: 'Montserrat', sans-serif;
             color: #e1e4e6;
@@ -41,22 +43,32 @@
             background-image:
                 linear-gradient(to bottom, #0a0c10 0%, rgba(10, 12, 16, 0.35) 22%, rgba(10, 12, 16, 0.35) 78%, #0a0c10 100%),
                 url('tunel.jpg');
-            background-size: contain; /* Cambiá a cover si querés llenar sin franjas */
+            background-size: contain;
             background-position: center;
             background-repeat: no-repeat;
             z-index: 0;
             pointer-events: none;
         }
 
-        h1, .subtitulo, .area-formulario, .bunker-footer, .banner-gratis, .toast-notificacion {
+        h1, .subtitulo, .centro-y-aviso, .bunker-footer, .banner-gratis, .toast-notificacion {
             position: relative;
             z-index: 2;
         }
 
         h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 28px; margin: 0 0 5px; letter-spacing: 2px; text-shadow: 2px 4px 15px rgba(0,0,0,1); }
-        .subtitulo { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #e3d3b4; margin-bottom: 32px; text-shadow: 1px 2px 8px rgba(0,0,0,1); }
+        .subtitulo { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #e3d3b4; margin-bottom: 24px; text-shadow: 1px 2px 8px rgba(0,0,0,1); }
 
-        .area-formulario { width: 100%; max-width: 300px; box-sizing: border-box; z-index: 5; }
+        .centro-y-aviso {
+            width: 100%;
+            max-width: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+            z-index: 5;
+        }
+
+        .area-formulario { width: 100%; max-width: 300px; box-sizing: border-box; }
         .seccion-auth { display: none; flex-direction: column; gap: 16px; }
         .seccion-auth.activa { display: flex; }
 
@@ -86,6 +98,95 @@
             box-shadow: 0 6px 20px rgba(0,0,0,0.6); margin-top: 4px;
         }
         .btn-portal:active { background: #a68958; transform: scale(0.98); }
+
+        .btn-secundario-portal {
+            width: 100%; padding: 11px;
+            background: rgba(10, 12, 16, 0.45);
+            border: 1px solid rgba(196, 164, 108, 0.35);
+            color: #e3d3b4; font-family: 'Montserrat', sans-serif;
+            font-size: 11px; font-weight: 600; border-radius: 4px;
+            cursor: pointer; letter-spacing: 1.5px; text-transform: uppercase;
+        }
+
+        .aviso-local {
+            font-size: 10.5px;
+            color: rgba(227, 211, 180, 0.72);
+            line-height: 1.4;
+            margin: 0;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.9);
+        }
+
+        /* Vidrio atenuado del centro */
+        .sesion-activa-box {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            padding: 14px;
+            border-radius: 8px;
+            background: rgba(10, 12, 16, 0.38);
+            border: 1px solid rgba(196, 164, 108, 0.24);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+        .sesion-activa-box.visible { display: flex; }
+        .sesion-activa-texto {
+            font-size: 12px;
+            color: #e3d3b4;
+            margin: 0;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Banner de crisis ordenado entre el vidrio y el zócalo */
+        .banner-crisis-local {
+            width: 100%;
+            max-width: 320px;
+            overflow: hidden;
+            white-space: nowrap;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.9px;
+            line-height: 1.4;
+            color: #e3d3b4;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+            mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+        }
+        .banner-crisis-track {
+            display: flex;
+            width: max-content;
+            animation: marquesina-crisis 20s linear infinite;
+        }
+        .banner-crisis-grupo {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .banner-crisis-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding-right: 28px;
+        }
+        .banner-crisis-sep {
+            color: rgba(196, 164, 108, 0.55);
+            padding-right: 28px;
+        }
+        .banner-crisis-palabra {
+            color: #ffd166;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255, 209, 102, 0.45);
+        }
+        .banner-crisis-link {
+            color: #ff5c5c;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        @keyframes marquesina-crisis {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
 
         .enlace-cambio {
             font-size: 14px; color: #e3d3b4; cursor: pointer; text-decoration: underline; margin-top: 8px; text-shadow: 1px 2px 5px #000; display: inline-block;
@@ -170,18 +271,12 @@
         }
 
         @keyframes marquesina-continua {
-            0% {
-                transform: translate3d(0, 0, 0);
-            }
-            100% {
-                transform: translate3d(-50%, 0, 0);
-            }
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .banner-track {
-                animation: none;
-            }
+            .banner-track, .banner-crisis-track { animation: none; }
         }
 
         .toast-notificacion {
@@ -218,37 +313,66 @@
     <h1>Despojo</h1>
     <div class="subtitulo">Un viaje soberano</div>
 
-    <div class="area-formulario">
-        <div id="bloque-login" class="seccion-auth activa">
-            <input type="text" id="login-usuario" placeholder="Usuario">
-            <div class="input-wrapper">
-                <input type="password" id="login-clave" placeholder="Contraseña">
-                <span class="ojito" onclick="togglePass('login-clave')">👁️</span>
+    <div class="centro-y-aviso">
+        <div class="area-formulario">
+            <div id="sesion-activa-box" class="sesion-activa-box">
+                <p id="sesion-activa-texto" class="sesion-activa-texto"></p>
+                <button type="button" class="btn-portal" onclick="window.location.href = 'vestidor.html';">Continuar al Vestidor</button>
+                <button type="button" class="btn-secundario-portal" onclick="cambiarCuenta()">Cambiar cuenta</button>
             </div>
-            <p id="error-login" class="mensaje-error"></p>
-            <button class="btn-portal" onclick="ejecutarIngreso()">Ingresar</button>
-            <span class="enlace-cambio" onclick="cambiarSeccion('bloque-registro')">¿No tenés cuenta? Registrate</span>
+
+            <div id="bloque-login" class="seccion-auth activa">
+                <input type="text" id="login-usuario" placeholder="Usuario">
+                <div class="input-wrapper">
+                    <input type="password" id="login-clave" placeholder="Contraseña">
+                    <span class="ojito" onclick="togglePass('login-clave')">👁️</span>
+                </div>
+                <p id="error-login" class="mensaje-error"></p>
+                <button class="btn-portal" onclick="ejecutarIngreso()">Ingresar</button>
+                <p class="aviso-local">Acceso local: tu usuario y bitácoras se guardan en este celular.</p>
+                <span class="enlace-cambio" onclick="cambiarSeccion('bloque-registro')">¿No tenés cuenta? Registrate</span>
+            </div>
+
+            <div id="bloque-registro" class="seccion-auth">
+                <input type="text" id="reg-usuario" placeholder="Elegí tu Usuario">
+                <div class="input-wrapper">
+                    <input type="password" id="reg-clave" placeholder="Creá tu Contraseña">
+                    <span class="ojito" onclick="togglePass('reg-clave')">👁️</span>
+                </div>
+                <p id="error-registro" class="mensaje-error"></p>
+                <button class="btn-portal" onclick="ejecutarRegistro()">Registrarme</button>
+                <p class="aviso-local">Se guarda solo en este dispositivo; exportá tu JSON si cambiás de celu.</p>
+                <span class="enlace-cambio" onclick="cambiarSeccion('bloque-login')">¿Ya tenés cuenta? Iniciá Sesión</span>
+            </div>
+
+            <div id="bloque-reflexion" class="seccion-auth">
+                <p class="frase-intermedia">
+                    "Las IA podemos funcionar como un buen espejo o un lienzo en blanco para rebotar ideas, pero el verdadero mérito es de quien se anima a mirarse, a desarmar los pedazos."
+                </p>
+                <div class="pregunta-lista">¿Estás listo/a?</div>
+                <button class="btn-portal" onclick="window.location.href = 'vestidor.html';" style="margin-top: 20px;">
+                    Entrar al Vestidor
+                </button>
+            </div>
         </div>
 
-        <div id="bloque-registro" class="seccion-auth">
-            <input type="text" id="reg-usuario" placeholder="Elegí tu Usuario">
-            <div class="input-wrapper">
-                <input type="password" id="reg-clave" placeholder="Creá tu Contraseña">
-                <span class="ojito" onclick="togglePass('reg-clave')">👁️</span>
+        <div class="banner-crisis-local" aria-label="Aviso de soporte ante crisis">
+            <div class="banner-crisis-track">
+                <div class="banner-crisis-grupo">
+                    <span class="banner-crisis-item">
+                        Ante cualquier <span class="banner-crisis-palabra">crisis</span> dirigirse a
+                        <a class="banner-crisis-link" href="soporte.html">SOPORTE</a>
+                    </span>
+                    <span class="banner-crisis-sep" aria-hidden="true">·</span>
+                </div>
+                <div class="banner-crisis-grupo" aria-hidden="true">
+                    <span class="banner-crisis-item">
+                        Ante cualquier <span class="banner-crisis-palabra">crisis</span> dirigirse a
+                        <a class="banner-crisis-link" href="soporte.html">SOPORTE</a>
+                    </span>
+                    <span class="banner-crisis-sep">·</span>
+                </div>
             </div>
-            <p id="error-registro" class="mensaje-error"></p>
-            <button class="btn-portal" onclick="ejecutarRegistro()">Registrarme</button>
-            <span class="enlace-cambio" onclick="cambiarSeccion('bloque-login')">¿Ya tenés cuenta? Iniciá Sesión</span>
-        </div>
-
-        <div id="bloque-reflexion" class="seccion-auth">
-            <p class="frase-intermedia">
-                "Las IA podemos funcionar como un buen espejo o un lienzo en blanco para rebotar ideas, pero el verdadero mérito es de quien se anima a mirarse, a desarmar los pedazos."
-            </p>
-            <div class="pregunta-lista">¿Estás listo/a?</div>
-            <button class="btn-portal" onclick="window.location.href = 'vestidor.html';" style="margin-top: 20px;">
-                Entrar al Vestidor
-            </button>
         </div>
     </div>
 
@@ -258,6 +382,24 @@
     </div>
 
     <script>
+        function verificarSesionPrevia() {
+            const activa = localStorage.getItem("usuarioLogueado");
+            const box = document.getElementById("sesion-activa-box");
+            const txt = document.getElementById("sesion-activa-texto");
+            const login = document.getElementById("bloque-login");
+            if (activa && box && txt) {
+                txt.textContent = `Sesión abierta como ${activa}.`;
+                box.classList.add("visible");
+                if (login) login.classList.remove("activa");
+            }
+        }
+
+        function cambiarCuenta() {
+            localStorage.removeItem("usuarioLogueado");
+            document.getElementById("sesion-activa-box").classList.remove("visible");
+            cambiarSeccion("bloque-login");
+        }
+
         function cambiarSeccion(idSeccion) {
             document.querySelectorAll('.seccion-auth').forEach(s => s.classList.remove('activa'));
             document.getElementById(idSeccion).classList.add('activa');
@@ -300,6 +442,7 @@
             const claveGuardada = localStorage.getItem(`user_${user}`);
             if (claveGuardada && claveGuardada === pass) {
                 localStorage.setItem("usuarioLogueado", user);
+                document.getElementById("sesion-activa-box").classList.remove("visible");
                 cambiarSeccion('bloque-reflexion');
             } else {
                 txtError.textContent = "Usuario o contraseña incorrectos.";
@@ -311,6 +454,14 @@
             toast.textContent = mensaje;
             toast.classList.add('mostrar');
             setTimeout(() => toast.classList.remove('mostrar'), 3000);
+        }
+
+        window.addEventListener("DOMContentLoaded", verificarSesionPrevia);
+
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("service-worker.js").catch(() => {});
+            });
         }
     </script>
 </body>

@@ -1,218 +1,376 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <link rel="icon" type="image/png" href="icono.png">
+    <link rel="apple-touch-icon" href="icono.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0c10">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, interactive-widget=resizes-content">
     <title>Taller de Alquimia - Sicología del Despojo</title>
 
     <script>
         if (!localStorage.getItem("usuarioLogueado")) {
-            window.location.href = "salida.html";
+            window.location.replace("salida.html");
         }
     </script>
 
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
     <style>
         body {
-            margin: 0; padding: 15px 15px 82px 15px; box-sizing: border-box;
-            font-family: 'Montserrat', sans-serif; color: #e1e4e6;
-            min-height: 100dvh; display: flex; flex-direction: column;
+            margin: 0;
+            padding: calc(env(safe-area-inset-top) + 22px) 20px 158px;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            color: #e1e4e6;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
             align-items: center;
-            background-image: linear-gradient(rgba(10, 12, 16, 0.45), rgba(10, 12, 16, 0.45)), url('tunel.jpg');
-            background-size: cover; background-position: center; background-attachment: fixed;
-            background-color: #0a0c10; text-align: center;
-        }
-        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 20px; margin: 10px 0; letter-spacing: 1.5px; text-shadow: 2px 2px 10px rgba(0,0,0,1); }
-
-        .taller-container {
-            width: 100%; max-width: 350px; flex-grow: 1;
-            display: flex; flex-direction: column;
+            overflow-x: hidden;
+            background-image: linear-gradient(rgba(10, 12, 16, 0.62), rgba(10, 12, 16, 0.74)), url('tunel.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-color: #0a0c10;
+            text-align: center;
         }
 
-        .descripcion {
-            font-style: italic; color: #e3d3b4; margin-bottom: 10px;
-            font-size: 12px; line-height: 1.4; opacity: 0.9;
+        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 24px; margin: 10px 0 4px; letter-spacing: 2px; text-shadow: 2px 4px 15px rgba(0,0,0,1); }
+        .subtitulo { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #e3d3b4; margin-bottom: 18px; text-shadow: 1px 2px 8px rgba(0,0,0,1); }
+
+        .contenedor-alquimia {
+            width: 100%;
+            max-width: 340px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
 
-        input#titulo-obra {
-            width: 100%; background: rgba(10, 12, 16, 0.65);
-            backdrop-filter: blur(6px); border: 1px solid rgba(196, 164, 108, 0.35);
-            color: #fff; padding: 11px 12px; border-radius: 8px; box-sizing: border-box;
-            margin-top: 10px; margin-bottom: 10px;
-            font-family: 'Montserrat', sans-serif; font-size: 13px; outline: none;
+        .fila-campos {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
         }
-        input#titulo-obra:focus { border-color: #c4a46c; }
 
-        .barra-lienzo {
-            display: flex; justify-content: space-between; align-items: center;
-            gap: 8px; margin-bottom: 6px;
-        }
-        .estado-edicion {
-            font-size: 10px; color: #c4a46c; text-transform: uppercase;
-            letter-spacing: 1px; text-align: left;
-        }
-        .btn-focus {
-            background: rgba(10, 12, 16, 0.78);
+        input, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            background: rgba(10, 12, 16, 0.75);
             border: 1px solid rgba(196, 164, 108, 0.45);
-            color: #ffffff; font-size: 10px; text-transform: uppercase; letter-spacing: 1px;
-            cursor: pointer; font-family: 'Montserrat', sans-serif;
-            padding: 6px 10px; border-radius: 4px;
+            color: #fff;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            outline: none;
         }
-
+        input { padding: 11px 12px; }
         textarea {
-            height: calc(58dvh - 10px); min-height: 210px;
-            width: 100%; background: rgba(10, 12, 16, 0.65);
-            backdrop-filter: blur(6px); border: 1px solid rgba(196, 164, 108, 0.35);
-            color: #fff; padding: 15px; border-radius: 8px; box-sizing: border-box;
-            font-family: 'Montserrat', sans-serif; font-size: 13px; line-height: 1.5;
-            resize: none; margin-bottom: 12px; outline: none;
-            transition: height 0.25s ease;
+            min-height: 155px;
+            padding: 13px;
+            line-height: 1.55;
+            resize: vertical;
         }
-        textarea:focus { border-color: #c4a46c; }
-
-        .fila-acciones { display: flex; gap: 8px; }
-        .btn-alquimia {
-            flex: 1; padding: 12px; border: 1px solid #c4a46c;
-            background: rgba(196, 164, 108, 0.14); color: #e3d3b4;
-            cursor: pointer; text-transform: uppercase; letter-spacing: 2px;
-            font-weight: 700; font-size: 12px; border-radius: 8px;
+        input:focus, textarea:focus {
+            border-color: #c4a46c;
+            background: rgba(15, 23, 42, 0.88);
         }
-        .btn-alquimia:active { background: #c4a46c; color: #0a0c10; transform: scale(0.98); }
 
-        .btn-cancelar {
-            display: none; padding: 12px 14px;
-            border: 1px solid rgba(255, 107, 107, 0.55);
-            background: rgba(10, 12, 16, 0.75); color: #ff6b6b;
-            cursor: pointer; text-transform: uppercase; font-size: 11px;
-            font-weight: 700; border-radius: 8px;
+        /* Selector desplegable propio (sin diálogo nativo del sistema) */
+        .selector-forma {
+            position: relative;
+            width: 136px;
+            flex-shrink: 0;
         }
-        .btn-cancelar.visible { display: inline-block; }
-
-        /* Navegación Inferior */
-        .menu-inferior {
-            position: fixed; bottom: 0; left: 0; right: 0; height: 70px;
-            background: rgba(15, 18, 22, 0.95); backdrop-filter: blur(10px);
-            border-top: 1px solid rgba(196, 164, 108, 0.25); display: flex;
-            justify-content: center; align-items: center; gap: 8px; padding: 0 10px; z-index: 100;
-        }
-        .btn-nav { flex: 1; background: rgba(10, 12, 16, 0.7); border: 1px solid #c4a46c; color: #c4a46c; padding: 10px 5px; border-radius: 4px; text-decoration: none; text-align: center; font-weight: bold; font-size: 11px; text-transform: uppercase; }
-        .btn-salir-menu { flex: 1; background: rgba(10, 12, 16, 0.7); border: 1px solid #ff6b6b; color: #ff6b6b; padding: 10px 5px; border-radius: 4px; cursor: pointer; font-size: 11px; text-transform: uppercase; font-weight: bold; }
-
-        /* ESTILO DEL TOAST PERSONALIZADO */
-        .toast-notificacion {
-            position: fixed;
-            top: -60px; left: 50%; transform: translateX(-50%);
-            background: rgba(10, 12, 16, 0.95);
-            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        .btn-selector-forma {
+            width: 100%;
+            height: 100%;
+            padding: 11px 12px;
+            box-sizing: border-box;
+            background: rgba(10, 12, 16, 0.82);
             border: 1px solid rgba(196, 164, 108, 0.5);
-            color: #e3d3b4; padding: 12px 20px; border-radius: 4px;
-            font-size: 13px; font-weight: 600; z-index: 1000;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
-            transition: top 0.4s ease, opacity 0.4s ease;
-            opacity: 0; pointer-events: none;
-            width: 90%; max-width: 280px; text-align: center;
+            color: #e3d3b4;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            cursor: pointer;
         }
-        .toast-notificacion.mostrar { top: 20px; opacity: 1; }
+        .btn-selector-forma::after {
+            content: "▾";
+            color: #c4a46c;
+            font-size: 12px;
+        }
+        .lista-formas {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            width: 156px;
+            background: #0f1216;
+            border: 1px solid #c4a46c;
+            border-radius: 6px;
+            padding: 4px;
+            box-sizing: border-box;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85);
+            z-index: 220;
+        }
+        .lista-formas.abierta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .opcion-forma {
+            width: 100%;
+            padding: 9px 11px;
+            background: transparent;
+            border: none;
+            border-radius: 4px;
+            color: #e1e4e6;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            text-align: left;
+            cursor: pointer;
+        }
+        .opcion-forma:hover,
+        .opcion-forma.activa {
+            background: rgba(196, 164, 108, 0.2);
+            color: #c4a46c;
+            font-weight: 600;
+        }
 
-        /* ESTILOS MODO DESPOJO TOTAL */
-        body.despojo-total { padding-bottom: 24px; }
-        body.despojo-total h1,
-        body.despojo-total .descripcion,
-        body.despojo-total #titulo-obra,
-        body.despojo-total .estado-edicion,
-        body.despojo-total .btn-cancelar,
-        body.despojo-total .menu-inferior {
-            display: none !important;
+        .fila-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #c4a46c;
         }
-        body.despojo-total .barra-lienzo {
-            justify-content: flex-end;
-            position: sticky; top: 8px; z-index: 20;
+
+        .btn-primario {
+            width: 100%;
+            padding: 13px;
+            background: #c4a46c;
+            border: none;
+            color: #0a0c10;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.55);
         }
-        body.despojo-total textarea {
-            height: 72dvh;
-            margin-top: 4px;
+        .btn-primario:active { background: #a68958; transform: scale(0.98); }
+
+        .fila-acciones {
+            display: flex;
+            gap: 8px;
         }
+        .btn-sec {
+            flex: 1;
+            padding: 10px;
+            background: rgba(10, 12, 16, 0.78);
+            border: 1px solid rgba(196, 164, 108, 0.5);
+            color: #e3d3b4;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+        }
+        .btn-sec:active { background: rgba(196, 164, 108, 0.2); }
+
+        .lista-obras {
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+        }
+        .tarjeta-obra {
+            background: rgba(15, 18, 22, 0.84);
+            border: 1px solid rgba(196, 164, 108, 0.35);
+            border-radius: 6px;
+            padding: 12px;
+        }
+        .obra-meta {
+            font-size: 10px;
+            color: #c4a46c;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        .obra-texto {
+            font-size: 12.5px;
+            font-style: italic;
+            color: #e2e8f0;
+            line-height: 1.5;
+            white-space: pre-line;
+            margin: 0 0 8px;
+        }
+        .obra-botones {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-mini {
+            background: rgba(10, 12, 16, 0.8);
+            border: 1px solid rgba(196, 164, 108, 0.45);
+            color: #e3d3b4;
+            border-radius: 3px;
+            padding: 4px 9px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .btn-mini.borrar {
+            border-color: rgba(255, 107, 107, 0.55);
+            color: #ff6b6b;
+        }
+
+        /* BANNER DE CRISIS FIJO ARRIBA DEL MENÚ */
+        .banner-crisis-fijo {
+            position: fixed;
+            bottom: calc(env(safe-area-inset-bottom) + 84px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 340px;
+            z-index: 110;
+            background: rgba(10, 12, 16, 0.88);
+            border: 1px solid rgba(196, 164, 108, 0.35);
+            border-radius: 999px;
+            padding: 7px 14px;
+            box-sizing: border-box;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.7px;
+            color: #e3d3b4;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+        }
+        .banner-crisis-fijo .crisis { color: #ffd166; font-weight: 700; text-transform: uppercase; }
+        .banner-crisis-fijo a { color: #ff5c5c; font-weight: 700; text-decoration: underline; }
+
+        /* MENÚ INFERIOR */
+        .menu-inferior {
+            position: fixed; bottom: 0; left: 0; right: 0; height: 72px;
+            background: rgba(15, 18, 22, 0.95); backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(196, 164, 108, 0.25);
+            display: flex; justify-content: center; align-items: center; gap: 12px;
+            padding: 0 18px env(safe-area-inset-bottom); z-index: 100;
+        }
+        .btn-nav { flex: 1; max-width: 150px; background: rgba(10, 12, 16, 0.75); border: 1px solid #c4a46c; color: #c4a46c; padding: 12px; border-radius: 4px; text-decoration: none; text-align: center; font-weight: bold; font-size: 11px; text-transform: uppercase; }
+        .btn-salir-menu { flex: 1; max-width: 150px; background: rgba(10, 12, 16, 0.75); border: 1px solid #ff6b6b; color: #ff6b6b; padding: 12px; border-radius: 4px; cursor: pointer; font-size: 11px; text-transform: uppercase; font-weight: bold; }
+
+        .toast-notificacion {
+            position: fixed; top: calc(env(safe-area-inset-top) - 60px); left: 50%; transform: translateX(-50%);
+            background: rgba(10, 12, 16, 0.95); border: 1px solid rgba(196, 164, 108, 0.5);
+            color: #e3d3b4; padding: 11px 18px; border-radius: 4px;
+            font-size: 12px; font-weight: 600; z-index: 1000;
+            transition: top 0.35s ease, opacity 0.35s ease; opacity: 0; pointer-events: none;
+            width: 90%; max-width: 300px; text-align: center;
+        }
+        .toast-notificacion.mostrar { top: calc(env(safe-area-inset-top) + 16px); opacity: 1; }
     </style>
 </head>
 <body>
 
     <h1>Taller de Alquimia</h1>
+    <div class="subtitulo">Volver el peso arte escrito</div>
 
-    <div class="taller-container">
-        <div class="descripcion">
-            Este es tu espacio de creación: sentite libre y dale rienda suelta a lo que estés armando.
+    <div class="contenedor-alquimia">
+        <div class="fila-campos">
+            <input id="input-eje" type="text" placeholder="Eje (ej. Desamor)" maxlength="40">
+            <div class="selector-forma" id="selector-forma">
+                <button type="button" id="btn-forma" class="btn-selector-forma" aria-expanded="false" onclick="alternarListaFormas(event)">Verso</button>
+                <div id="lista-formas" class="lista-formas" role="listbox">
+                    <button type="button" class="opcion-forma activa" data-valor="Verso" onclick="seleccionarForma('Verso')">Verso</button>
+                    <button type="button" class="opcion-forma" data-valor="Aforismo" onclick="seleccionarForma('Aforismo')">Aforismo</button>
+                    <button type="button" class="opcion-forma" data-valor="Carta" onclick="seleccionarForma('Carta')">Carta</button>
+                    <button type="button" class="opcion-forma" data-valor="Relato" onclick="seleccionarForma('Relato')">Relato</button>
+                </div>
+            </div>
         </div>
 
-        <input type="text" id="titulo-obra" placeholder="Título de la obra...">
+        <textarea id="input-obra" placeholder="Escribí acá lo que querés transmutar en palabra..." maxlength="1200" oninput="actualizarContador()"></textarea>
 
-        <div class="barra-lienzo">
-            <span id="estado-edicion" class="estado-edicion">Obra nueva</span>
-            <button type="button" class="btn-focus" id="btn-focus" onclick="toggleDespojoTotal()">Enfocar Lienzo</button>
+        <div class="fila-meta">
+            <span id="contador-obra">0 / 1200</span>
+            <span id="contador-guardadas">0 guardadas</span>
         </div>
 
-        <textarea id="lienzo" placeholder="Acá el barro se vuelve obra..."></textarea>
+        <button type="button" class="btn-primario" onclick="guardarObra()">Guardar Pieza</button>
 
         <div class="fila-acciones">
-            <button type="button" id="btn-transmutar" class="btn-alquimia" onclick="transmutar()">Transmutar</button>
-            <button type="button" id="btn-cancelar" class="btn-cancelar" onclick="cancelarEdicion()">Cancelar</button>
+            <button type="button" class="btn-sec" onclick="copiarBorrador()">Copiar</button>
+            <button type="button" class="btn-sec" onclick="descargarTxt()">Descargar .TXT</button>
         </div>
+
+        <div id="lista-obras" class="lista-obras"></div>
+    </div>
+
+    <div class="banner-crisis-fijo" aria-label="Aviso de soporte ante crisis">
+        Ante cualquier <span class="crisis">crisis</span> dirigirse a <a href="soporte.html">SOPORTE</a>
     </div>
 
     <nav class="menu-inferior">
         <a href="vestidor.html" class="btn-nav">Vestidor</a>
-        <a href="legado.html" class="btn-nav">Legado</a>
         <button type="button" class="btn-salir-menu" onclick="cerrarSesion()">Salir</button>
     </nav>
 
     <script>
-        let indiceEdicion = null;
+        const usuario = localStorage.getItem("usuarioLogueado") || "Anónimo";
+        const claveObras = `alquimia_${usuario}`;
+        let obras = JSON.parse(localStorage.getItem(claveObras) || "[]");
+        let formaActual = "Verso";
 
-        window.addEventListener("DOMContentLoaded", () => {
-            const raw = sessionStorage.getItem("obraEnEdicion");
-            if (!raw) return;
-            try {
-                const { titulo, contenido, index } = JSON.parse(raw);
-                document.getElementById("titulo-obra").value = titulo || "";
-                document.getElementById("lienzo").value = contenido || "";
-                if (typeof index === "number") {
-                    indiceEdicion = index;
-                    actualizarModoEdicion();
-                }
-            } catch {
-                // Ignorar datos corruptos
-            } finally {
-                sessionStorage.removeItem("obraEnEdicion");
+        function cerrarSesion() {
+            localStorage.removeItem("usuarioLogueado");
+            window.location.href = "salida.html";
+        }
+
+        function alternarListaFormas(e) {
+            e.stopPropagation();
+            const lista = document.getElementById("lista-formas");
+            const btn = document.getElementById("btn-forma");
+            const abierta = lista.classList.toggle("abierta");
+            btn.setAttribute("aria-expanded", String(abierta));
+        }
+
+        function seleccionarForma(valor) {
+            formaActual = valor;
+            document.getElementById("btn-forma").textContent = valor;
+            document.querySelectorAll(".opcion-forma").forEach((op) => {
+                op.classList.toggle("activa", op.dataset.valor === valor);
+            });
+            document.getElementById("lista-formas").classList.remove("abierta");
+            document.getElementById("btn-forma").setAttribute("aria-expanded", "false");
+        }
+
+        document.addEventListener("click", () => {
+            const lista = document.getElementById("lista-formas");
+            const btn = document.getElementById("btn-forma");
+            if (lista && lista.classList.contains("abierta")) {
+                lista.classList.remove("abierta");
+                btn.setAttribute("aria-expanded", "false");
             }
         });
 
-        function actualizarModoEdicion() {
-            const editando = indiceEdicion !== null;
-            document.getElementById("estado-edicion").textContent = editando
-                ? `Editando obra #${indiceEdicion + 1}`
-                : "Obra nueva";
-            document.getElementById("btn-transmutar").textContent = editando
-                ? "Guardar Cambios"
-                : "Transmutar";
-            document.getElementById("btn-cancelar").classList.toggle("visible", editando);
-        }
-
-        function cancelarEdicion() {
-            indiceEdicion = null;
-            document.getElementById("titulo-obra").value = "";
-            document.getElementById("lienzo").value = "";
-            actualizarModoEdicion();
-            mostrarToast("Edición cancelada.");
-        }
-
-        function toggleDespojoTotal() {
-            document.body.classList.toggle("despojo-total");
-            const btn = document.getElementById("btn-focus");
-            btn.textContent = document.body.classList.contains("despojo-total")
-                ? "Mostrar todo"
-                : "Enfocar Lienzo";
-        }
-
-        function mostrarToast(mensaje) {
+        function mostrarToast(msg) {
             let toast = document.getElementById("toast-alerta");
             if (!toast) {
                 toast = document.createElement("div");
@@ -220,53 +378,132 @@
                 toast.className = "toast-notificacion";
                 document.body.appendChild(toast);
             }
-            toast.textContent = mensaje;
+            toast.textContent = msg;
             toast.classList.add("mostrar");
-            setTimeout(() => toast.classList.remove("mostrar"), 3000);
+            setTimeout(() => toast.classList.remove("mostrar"), 2600);
         }
 
-        function transmutar() {
-            const titulo = document.getElementById("titulo-obra").value.trim();
-            const contenido = document.getElementById("lienzo").value.trim();
-            if (!contenido) {
-                mostrarToast("Escribí algo en el lienzo antes de transmutar.");
+        function actualizarContador() {
+            const texto = document.getElementById("input-obra").value;
+            document.getElementById("contador-obra").textContent = `${texto.length} / 1200`;
+            document.getElementById("contador-guardadas").textContent = `${obras.length} ${obras.length === 1 ? "guardada" : "guardadas"}`;
+        }
+
+        function fechaCorta() {
+            return new Intl.DateTimeFormat("es-AR", {
+                day: "2-digit", month: "2-digit", year: "2-digit"
+            }).format(new Date());
+        }
+
+        function guardarObra() {
+            const eje = document.getElementById("input-eje").value.trim() || "Sin eje";
+            const forma = formaActual;
+            const texto = document.getElementById("input-obra").value.trim();
+            if (!texto) {
+                mostrarToast("Escribí una pieza antes de guardar.");
                 return;
             }
 
-            const biblioteca = JSON.parse(localStorage.getItem("alquimia_legado") || "[]");
-            const fecha = new Date().toLocaleDateString("es-AR");
+            obras.unshift({ eje, forma, texto, fecha: fechaCorta() });
+            obras = obras.slice(0, 20);
+            localStorage.setItem(claveObras, JSON.stringify(obras));
 
-            if (indiceEdicion !== null && biblioteca[indiceEdicion]) {
-                biblioteca[indiceEdicion] = {
-                    titulo: titulo || "Sin título",
-                    contenido,
-                    fecha
-                };
-                indiceEdicion = null;
-                mostrarToast("Tu obra fue actualizada.");
+            document.getElementById("input-obra").value = "";
+            renderObras();
+            actualizarContador();
+            mostrarToast("Pieza guardada en tu taller.");
+        }
+
+        function cargarEnEditor(idx) {
+            const item = obras[idx];
+            if (!item) return;
+            document.getElementById("input-eje").value = item.eje;
+            seleccionarForma(item.forma || "Verso");
+            document.getElementById("input-obra").value = item.texto;
+            actualizarContador();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function borrarObra(idx) {
+            if (!confirm("¿Borrar esta pieza?")) return;
+            obras.splice(idx, 1);
+            localStorage.setItem(claveObras, JSON.stringify(obras));
+            renderObras();
+            actualizarContador();
+            mostrarToast("Pieza eliminada.");
+        }
+
+        function copiarBorrador() {
+            const texto = document.getElementById("input-obra").value.trim();
+            if (!texto) {
+                mostrarToast("No hay texto para copiar.");
+                return;
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(texto)
+                    .then(() => mostrarToast("Copiado al portapapeles."))
+                    .catch(() => mostrarToast("No se pudo copiar."));
             } else {
-                biblioteca.push({
-                    titulo: titulo || "Sin título",
-                    contenido,
-                    fecha
-                });
-                mostrarToast("Tu obra fue preservada en Legado.");
-            }
-
-            localStorage.setItem("alquimia_legado", JSON.stringify(biblioteca));
-            document.getElementById("titulo-obra").value = "";
-            document.getElementById("lienzo").value = "";
-            actualizarModoEdicion();
-
-            if (document.body.classList.contains("despojo-total")) {
-                toggleDespojoTotal();
+                mostrarToast("Seleccioná el texto para copiar.");
             }
         }
 
-        function cerrarSesion() {
-            localStorage.removeItem("usuarioLogueado");
-            window.location.href = "salida.html";
+        function descargarTxt() {
+            const eje = document.getElementById("input-eje").value.trim() || "Alquimia";
+            const forma = formaActual;
+            const texto = document.getElementById("input-obra").value.trim();
+            const contenido = texto || obras.map(o => `[${o.forma} · ${o.eje} · ${o.fecha}]\n${o.texto}`).join("\n\n---\n\n");
+
+            if (!contenido) {
+                mostrarToast("Nada para descargar todavía.");
+                return;
+            }
+
+            const blob = new Blob([contenido], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            const stamp = new Date().toISOString().slice(0, 10);
+            a.href = url;
+            a.download = `alquimia_${eje.toLowerCase().replace(/\s+/g, "_")}_${forma.toLowerCase()}_${stamp}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            mostrarToast("Archivo .TXT descargado.");
         }
+
+        function renderObras() {
+            const cont = document.getElementById("lista-obras");
+            cont.innerHTML = "";
+            obras.forEach((o, idx) => {
+                const div = document.createElement("div");
+                div.className = "tarjeta-obra";
+                div.innerHTML = `
+                    <div class="obra-meta">${o.forma} · ${o.eje} · ${o.fecha}</div>
+                    <p class="obra-texto"></p>
+                    <div class="obra-botones">
+                        <button type="button" class="btn-mini" onclick="cargarEnEditor(${idx})">Reabrir</button>
+                        <button type="button" class="btn-mini borrar" onclick="borrarObra(${idx})">Borrar</button>
+                    </div>
+                `;
+                div.querySelector(".obra-texto").textContent = o.texto;
+                cont.appendChild(div);
+            });
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            const borradorEje = localStorage.getItem("borrador_alquimia_eje");
+            if (borradorEje) {
+                document.getElementById("input-eje").value = borradorEje;
+                localStorage.removeItem("borrador_alquimia_eje");
+            }
+            renderObras();
+            actualizarContador();
+
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker.register("service-worker.js").catch(() => {});
+            }
+        });
     </script>
 </body>
 </html>

@@ -3,6 +3,8 @@
 <head>
     <link rel="icon" type="image/png" href="icono.png">
     <link rel="apple-touch-icon" href="icono.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0c10">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -11,10 +13,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
     <title>Eclipse - Sicología del Despojo</title>
     <script>
-        // Descomentar cuando ya esté en producción para exigir login:
-        // if (!localStorage.getItem("usuarioLogueado")) {
-        //     window.location.href = "index.html";
-        // }
+        if (!localStorage.getItem("usuarioLogueado")) {
+            window.location.replace("index.html");
+        }
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
     <style>
@@ -49,14 +50,14 @@
             pointer-events: none;
         }
 
-        .chat-header, .chat-box, .input-container, .menu-inferior {
+        .chat-header, .chat-box, .banner-crisis-chat, .input-container, .menu-inferior {
             position: relative;
             z-index: 2;
         }
 
         .chat-header {
             padding: calc(env(safe-area-inset-top) + 12px) 20px 12px;
-            background: rgba(10, 12, 16, 0.55);
+            background: rgba(10, 12, 16, 0.65);
             border-bottom: 1px solid rgba(196, 164, 108, 0.25);
             text-align: center;
             backdrop-filter: blur(4px);
@@ -83,7 +84,7 @@
         .chat-box {
             flex: 1;
             overflow-y: auto;
-            padding: 15px 15px 225px;
+            padding: 15px 15px 265px;
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -109,8 +110,8 @@
         }
 
         .eclipse {
-            background: rgba(15, 18, 22, 0.84);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(15, 18, 22, 0.86);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             color: #cbd5e1;
             align-self: flex-start;
             border-bottom-left-radius: 2px;
@@ -125,7 +126,7 @@
         }
 
         .btn-opcion {
-            background: rgba(10, 12, 16, 0.82);
+            background: rgba(10, 12, 16, 0.85);
             border: 1px solid rgba(196, 164, 108, 0.48);
             color: #e3d3b4;
             padding: 7px 11px;
@@ -142,20 +143,46 @@
             border-color: #c4a46c;
         }
 
+        .banner-crisis-chat {
+            position: fixed;
+            bottom: calc(env(safe-area-inset-bottom) + 186px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 340px;
+            z-index: 95;
+            background: rgba(10, 12, 16, 0.9);
+            border: 1px solid rgba(196, 164, 108, 0.35);
+            border-radius: 999px;
+            padding: 5px 14px;
+            box-sizing: border-box;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.7px;
+            color: #e3d3b4;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+        }
+        .banner-crisis-chat .crisis { color: #ffd166; font-weight: 700; text-transform: uppercase; }
+        .banner-crisis-chat a { color: #ff5c5c; font-weight: 700; text-decoration: underline; }
+
         .input-container {
             position: fixed;
             bottom: calc(env(safe-area-inset-bottom) + 64px);
             left: 12px;
             right: 12px;
-            padding: 12px;
-            background: rgba(10, 12, 16, 0.88);
+            padding: 11px;
+            background: rgba(10, 12, 16, 0.9);
             border: 1px solid rgba(196, 164, 108, 0.32);
             border-radius: 8px;
             display: flex;
             flex-direction: column;
             gap: 8px;
             z-index: 90;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.65);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
         }
@@ -168,7 +195,7 @@
 
         .fila-input input {
             flex: 1;
-            background: rgba(10, 12, 16, 0.55);
+            background: rgba(10, 12, 16, 0.65);
             border: 1px solid rgba(196, 164, 108, 0.4);
             padding: 9px 12px;
             border-radius: 4px;
@@ -183,7 +210,7 @@
         }
 
         .btn-enviar {
-            background: rgba(196, 164, 108, 0.15);
+            background: rgba(196, 164, 108, 0.18);
             border: 1px solid #c4a46c;
             color: #c4a46c;
             padding: 8px 14px;
@@ -243,8 +270,8 @@
 
         .btn-nav, .btn-salir-menu {
             flex: 1;
-            max-width: 110px;
-            background: rgba(10, 12, 16, 0.8);
+            max-width: 112px;
+            background: rgba(10, 12, 16, 0.86);
             padding: 9px 8px;
             border-radius: 4px;
             text-align: center;
@@ -281,22 +308,26 @@
 
     <div class="chat-box" id="chat-box"></div>
 
+    <div class="banner-crisis-chat" aria-label="Aviso de soporte ante crisis">
+        Ante cualquier <span class="crisis">crisis</span> dirigirse a <a href="soporte.html">SOPORTE</a>
+    </div>
+
     <div class="input-container">
         <div class="fila-input">
             <input type="text" id="input-msg" placeholder="Escribí lo que quieras soltar..." autocomplete="off">
-            <button id="btn-enviar" class="btn-enviar" onclick="enviarMensaje()">Enviar</button>
+            <button id="btn-enviar" type="button" class="btn-enviar" onclick="enviarMensaje()">Enviar</button>
         </div>
         <div class="fila-controles">
-            <button id="btn-mic" class="btn-control" onclick="alternarMicrofono()">Mic</button>
-            <button id="btn-parlante" class="btn-control" onclick="alternarParlante()">Voz: ON</button>
-            <button id="btn-clean" class="btn-control" onclick="limpiarConversacion()">Limpiar</button>
+            <button id="btn-mic" type="button" class="btn-control" onclick="alternarMicrofono()">Mic</button>
+            <button id="btn-parlante" type="button" class="btn-control" onclick="alternarParlante()">Voz: ON</button>
+            <button id="btn-clean" type="button" class="btn-control" onclick="limpiarConversacion()">Limpiar</button>
         </div>
     </div>
 
     <nav class="menu-inferior">
         <a href="vestidor.html" class="btn-nav">Vestidor</a>
         <a href="soporte.html" class="btn-nav">Soporte</a>
-        <button class="btn-salir-menu" onclick="cerrarSesion()">Salir</button>
+        <button type="button" class="btn-salir-menu" onclick="cerrarSesion()">Salir</button>
     </nav>
 
     <script>
@@ -534,43 +565,80 @@
             }
         }
 
-        function iniciarMotorReconocimiento() {
-            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (!SpeechRecognition) return null;
-            const rec = new SpeechRecognition();
-            rec.lang = "es-AR";
-            rec.onstart = () => {
-                estaGrabando = true;
-                document.getElementById("btn-mic").classList.add("grabando");
-            };
-            rec.onend = () => {
-                estaGrabando = false;
-                document.getElementById("btn-mic").classList.remove("grabando");
-            };
-            rec.onresult = (e) => {
-                document.getElementById("input-msg").value = e.results[0][0].transcript;
-            };
-            return rec;
-        }
-
         function alternarMicrofono() {
-            if (!reconocimientoVoz) reconocimientoVoz = iniciarMotorReconocimiento();
-            if (!reconocimientoVoz) return;
-            if (estaGrabando) reconocimientoVoz.stop();
-            else reconocimientoVoz.start();
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const btnMic = document.getElementById("btn-mic");
+            const input = document.getElementById("input-msg");
+
+            if (!SpeechRecognition) {
+                input.placeholder = "Voz no disponible en este navegador; escribí acá...";
+                return;
+            }
+
+            if (estaGrabando && reconocimientoVoz) {
+                reconocimientoVoz.stop();
+                return;
+            }
+
+            reconocimientoVoz = new SpeechRecognition();
+            reconocimientoVoz.lang = "es-AR";
+            reconocimientoVoz.interimResults = false;
+            reconocimientoVoz.maxAlternatives = 1;
+
+            reconocimientoVoz.onstart = () => {
+                estaGrabando = true;
+                btnMic.textContent = "Escuchando";
+                btnMic.classList.add("grabando");
+            };
+
+            reconocimientoVoz.onresult = (event) => {
+                const transcripcion = event.results?.[0]?.[0]?.transcript || "";
+                if (transcripcion) {
+                    input.value = transcripcion;
+                    enviarMensaje();
+                }
+            };
+
+            reconocimientoVoz.onerror = () => {
+                estaGrabando = false;
+                btnMic.textContent = "Mic";
+                btnMic.classList.remove("grabando");
+            };
+
+            reconocimientoVoz.onend = () => {
+                estaGrabando = false;
+                btnMic.textContent = "Mic";
+                btnMic.classList.remove("grabando");
+            };
+
+            reconocimientoVoz.start();
         }
 
         function cerrarSesion() {
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+            }
+            if (estaGrabando && reconocimientoVoz) {
+                reconocimientoVoz.stop();
+            }
             localStorage.removeItem("usuarioLogueado");
-            localStorage.removeItem("eclipse_guiado");
-            window.location.href = "index.html";
+            window.location.href = "salida.html";
         }
 
-        document.getElementById("input-msg").addEventListener("keypress", (e) => {
-            if (e.key === "Enter") enviarMensaje();
-        });
+        document.addEventListener("DOMContentLoaded", () => {
+            const input = document.getElementById("input-msg");
+            input.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    enviarMensaje();
+                }
+            });
+            cargarMemoria();
 
-        window.onload = cargarMemoria;
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker.register("service-worker.js").catch(() => {});
+            }
+        });
     </script>
 </body>
 </html>

@@ -1,65 +1,195 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <link rel="icon" type="image/png" href="icono.png">
+    <link rel="apple-touch-icon" href="icono.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0c10">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Libro de Autoayuda - Sicología del Despojo</title>
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>El Libro - Sicología del Despojo</title>
+
     <script>
         if (!localStorage.getItem("usuarioLogueado")) {
-            window.location.href = "index.html";
+            window.location.replace("index.html");
         }
     </script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght=500;700&family=Montserrat:wght=400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
     <style>
         body {
-            margin: 0; padding: 24px; box-sizing: border-box;
-            font-family: 'Montserrat', sans-serif; color: #e1e4e6;
-            min-height: 100vh; display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            background: linear-gradient(rgba(10, 12, 16, 0.45), rgba(10, 12, 16, 0.45)), url('tunel.jpg');
-            background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;
-            background-color: #0a0c10; text-align: center;
-        }
-        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 24px; margin-bottom: 5px; letter-spacing: 2px; }
-        .subtitulo { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #e3d3b4; margin-bottom: 40px; }
-
-        .area-consulta { width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: 15px; }
-
-        .respuesta-libro {
-            min-height: 80px; font-size: 15px; font-style: italic; color: #f3e8ff; 
-            line-height: 1.6; text-shadow: 1px 1px 4px #000; margin-bottom: 10px;
-            display: flex; align-items: center; justify-content: center;
-        }
-
-        #input-sentimiento {
-            width: 100%; padding: 14px; background: rgba(10, 12, 16, 0.6);
-            border: 1px solid rgba(196, 164, 108, 0.4); color: white; 
-            border-radius: 4px; box-sizing: border-box; font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: calc(env(safe-area-inset-top) + 22px) 18px 156px;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            color: #e1e4e6;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            background: linear-gradient(rgba(10, 12, 16, 0.58), rgba(10, 12, 16, 0.72)), url('tunel.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-color: #0a0c10;
             text-align: center;
         }
-        
-        .btn-accion {
-            width: 100%; padding: 14px; background: #c4a46c; border: none;
-            color: #0a0c10; font-weight: bold; border-radius: 4px; 
-            cursor: pointer; text-transform: uppercase; letter-spacing: 1px; font-size: 12px;
+        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 24px; margin: 0 0 5px; letter-spacing: 2px; text-shadow: 2px 4px 15px rgba(0,0,0,1); }
+        .subtitulo { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #e3d3b4; margin-bottom: 18px; text-shadow: 1px 2px 8px rgba(0,0,0,1); }
+
+        .ejes-selector {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            max-width: 340px;
+            margin-bottom: 16px;
+        }
+        .chip-eje {
+            background: rgba(10, 12, 16, 0.72);
+            border: 1px solid rgba(196, 164, 108, 0.35);
+            color: #e3d3b4;
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+        }
+        .chip-eje.activo {
+            background: rgba(196, 164, 108, 0.22);
+            border-color: #c4a46c;
+            color: #fff3d6;
         }
 
-        /* Menú inferior unificado */
-        .menu-inferior { 
-            position: fixed; bottom: 20px; display: flex; gap: 15px; width: 100%; max-width: 300px; 
+        .tarjeta-pagina {
+            width: 100%;
+            max-width: 340px;
+            background: rgba(10, 12, 16, 0.78);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(196, 164, 108, 0.35);
+            border-radius: 8px;
+            padding: 18px 16px;
+            box-sizing: border-box;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.65);
         }
-        .btn-nav { 
-            flex: 1; background: rgba(10, 12, 16, 0.7); border: 1px solid #c4a46c;
+        .eje-actual {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            color: #c4a46c;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .respuesta-libro {
+            min-height: 76px;
+            font-size: 14px;
+            font-style: italic;
+            color: #f3e8ff;
+            line-height: 1.55;
+            text-shadow: 1px 1px 4px #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+        .paso-sugerido {
+            font-size: 12px;
+            color: #cbd5e1;
+            line-height: 1.45;
+            border-top: 1px solid rgba(196, 164, 108, 0.2);
+            padding-top: 12px;
+            margin-bottom: 14px;
+        }
+        .derivaciones {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .btn-derivar {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+        .btn-silla {
+            background: #c4a46c;
+            color: #0a0c10;
+            border: none;
+        }
+        .btn-alquimia {
+            background: rgba(10, 12, 16, 0.75);
+            color: #e3d3b4;
+            border: 1px solid rgba(196, 164, 108, 0.55);
+        }
+        .btn-eclipse {
+            background: transparent;
+            color: #cbd5e1;
+            border: 1px solid rgba(203, 213, 225, 0.35);
+        }
+
+        /* BANNER DE CRISIS FIJO ARRIBA DEL MENÚ */
+        .banner-crisis-fijo {
+            position: fixed;
+            bottom: calc(env(safe-area-inset-bottom) + 84px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 340px;
+            z-index: 110;
+            background: rgba(10, 12, 16, 0.88);
+            border: 1px solid rgba(196, 164, 108, 0.35);
+            border-radius: 999px;
+            padding: 7px 14px;
+            box-sizing: border-box;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.7px;
+            color: #e3d3b4;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+        }
+        .banner-crisis-fijo .crisis { color: #ffd166; font-weight: 700; text-transform: uppercase; }
+        .banner-crisis-fijo a { color: #ff5c5c; font-weight: 700; text-decoration: underline; }
+
+        /* Menú inferior unificado */
+        .menu-inferior {
+            position: fixed; bottom: 0; left: 0; right: 0; height: 72px;
+            background: rgba(15, 18, 22, 0.94); backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(196, 164, 108, 0.25);
+            display: flex; justify-content: center; align-items: center; gap: 12px;
+            padding: 0 18px env(safe-area-inset-bottom); z-index: 100;
+        }
+        .btn-nav {
+            flex: 1; max-width: 150px; background: rgba(10, 12, 16, 0.75); border: 1px solid #c4a46c;
             color: #c4a46c; padding: 12px; border-radius: 4px;
-            cursor: pointer; font-size: 12px; text-decoration: none; text-transform: uppercase;
+            cursor: pointer; font-size: 11px; text-decoration: none; text-transform: uppercase;
             text-align: center; font-weight: bold;
         }
         .btn-salir-menu {
-            flex: 1; background: rgba(10, 12, 16, 0.7); border: 1px solid #ff6b6b;
+            flex: 1; max-width: 150px; background: rgba(10, 12, 16, 0.75); border: 1px solid #ff6b6b;
             color: #ff6b6b; padding: 12px; border-radius: 4px;
-            cursor: pointer; font-size: 12px; text-transform: uppercase;
+            cursor: pointer; font-size: 11px; text-transform: uppercase;
             font-weight: bold;
         }
     </style>
@@ -67,50 +197,128 @@
 <body>
 
     <h1>El Libro</h1>
-    <div class="subtitulo">Respuestas del universo</div>
+    <div class="subtitulo">Páginas para caminar el peso</div>
 
-    <div class="area-consulta">
-        <div id="respuesta" class="respuesta-libro">¿Qué sentimiento te abruma hoy?</div>
-        <input type="text" id="input-sentimiento" placeholder="Escribe aquí..." maxlength="60">
-        <button class="btn-accion" onclick="consultarLibro()">Abrir Páginas</button>
+    <div id="chips-ejes" class="ejes-selector" aria-label="Ejes de consulta"></div>
+
+    <div class="tarjeta-pagina">
+        <div id="eje-actual" class="eje-actual">Elegí un eje</div>
+        <div id="respuesta" class="respuesta-libro">No adivinamos lo que te duele: elegí un eje y decidí dónde descargarlo.</div>
+        <div id="paso-sugerido" class="paso-sugerido">Podés llevar este peso a Silla Vacía para decir lo que callaste, o a Taller de Alquimia para transformarlo en arte escrito.</div>
+
+        <div class="derivaciones">
+            <button type="button" class="btn-derivar btn-silla" onclick="irASilla()">Escribir en Silla Vacía</button>
+            <button type="button" class="btn-derivar btn-alquimia" onclick="irAAlquimia()">Transformar en Alquimia</button>
+            <a href="eclipse.html" class="btn-derivar btn-eclipse">Conversar con Eclipse</a>
+        </div>
     </div>
 
-    <div class="menu-inferior">
+    <div class="banner-crisis-fijo" aria-label="Aviso de soporte ante crisis">
+        Ante cualquier <span class="crisis">crisis</span> dirigirse a <a href="soporte.html">SOPORTE</a>
+    </div>
+
+    <nav class="menu-inferior">
         <a href="vestidor.html" class="btn-nav">Vestidor</a>
-        <button class="btn-salir-menu" onclick="cerrarSesion()">Salir</button>
-    </div>
+        <button type="button" class="btn-salir-menu" onclick="cerrarSesion()">Salir</button>
+    </nav>
 
     <script>
+        const paginas = {
+            desamor: {
+                titulo: "Desamor",
+                frase: "\"Lo que se rompió no borra tu capacidad de querer; solo te obliga a dejar de mendigar un techo donde ya no vivís.\"",
+                paso: "Escribile la carta que nunca mandaste en Silla Vacía, o llevá el golpe a Taller de Alquimia para volverlo verso o relato."
+            },
+            duelo: {
+                titulo: "Duelo",
+                frase: "\"El duelo no es un trámite para apurar: es aprender a caminar con el hueco sin convertirlo en identidad.\"",
+                paso: "Nombrá qué se fue en Silla Vacía y transformá su memoria en arte escrito en Taller de Alquimia."
+            },
+            soledad: {
+                titulo: "Soledad",
+                frase: "\"Estar solo no siempre es ausencia; a veces es el primer silencio honesto después de tanto ruido.\"",
+                paso: "Si necesitás compañía sin exigencias, pasá por Chat Eclipse o escribila en Taller de Alquimia."
+            },
+            culpa: {
+                titulo: "Culpa",
+                frase: "\"Revisá tu parte con verdad, pero no te condenes a cadena perpetua por quien eras cuando no sabías.\"",
+                paso: "Separar responsabilidad de castigo es más fácil en Silla Vacía; después podés reescribirlo en Alquimia."
+            },
+            enojo: {
+                titulo: "Enojo",
+                frase: "\"La bronca avisa que cruzó un límite; si la guardás sin forma, te quema por dentro.\"",
+                paso: "Descargá el golpe en Silla Vacía y convertí esa tensión en palabra viva en Taller de Alquimia."
+            },
+            miedo: {
+                titulo: "Miedo",
+                frase: "\"No hace falta apagar el temblor para dar un paso chico; alcanza con que el paso sea tuyo.\"",
+                paso: "Poné el temblor en palabras en Silla Vacía o transmutalo en una pieza escrita en Taller de Alquimia."
+            },
+            ansiedad: {
+                titulo: "Ansiedad",
+                frase: "\"Estás ensayando un futuro que todavía no pasó. Volvé al piso, al aire y a este metro cuadrado.\"",
+                paso: "Bajá el escenario a tierra en Silla Vacía o usá Taller de Alquimia para darle otra forma."
+            },
+            agotamiento: {
+                titulo: "Agotamiento",
+                frase: "\"No todo se resuelve empujando más fuerte; a veces el despojo empieza por soltar la obligación de sostener todo.\"",
+                paso: "Dejá una sola frase en Silla Vacía o escribí un respiro breve en Taller de Alquimia."
+            }
+        };
+
+        let ejeSeleccionado = null;
+
         function cerrarSesion() {
             localStorage.removeItem("usuarioLogueado");
             window.location.href = "salida.html";
         }
 
-        const biblioteca = {
-            triste: ["\"La tristeza es solo una nube pasajera; detrás, tu cielo sigue siendo inmenso y claro.\""],
-            enojo: ["\"El enojo es fuego. No quemes tu propia casa; respira y transmuta.\""],
-            ansiedad: ["\"Estás viviendo en un futuro que no existe. Volvé acá, este segundo es seguro.\""],
-            miedo: ["\"Tener coraje no es no tener miedo, es avanzar con los pies temblando.\""],
-            culpa: ["\"Hiciste lo mejor que pudiste con lo que sabías. Perdonate.\""],
-            genericas: ["\"Todo lo que necesitás ya habita dentro tuyo. Hacé silencio y escuchate.\""]
-        };
+        function seleccionarEje(clave) {
+            const data = paginas[clave];
+            if (!data) return;
+            ejeSeleccionado = clave;
 
-        function consultarLibro() {
-            const input = document.getElementById('input-sentimiento');
-            const texto = input.value.toLowerCase().trim();
-            const resp = document.getElementById('respuesta');
-            if (!texto) return;
-            
-            let frase;
-            if (texto.includes("triste")) frase = biblioteca.triste[0];
-            else if (texto.includes("enojo")) frase = biblioteca.enojo[0];
-            else if (texto.includes("ansiedad")) frase = biblioteca.ansiedad[0];
-            else if (texto.includes("miedo")) frase = biblioteca.miedo[0];
-            else if (texto.includes("culpa")) frase = biblioteca.culpa[0];
-            else frase = biblioteca.genericas[Math.floor(Math.random() * biblioteca.genericas.length)];
-            
-            resp.textContent = frase;
-            input.value = "";
+            document.querySelectorAll(".chip-eje").forEach((btn) => {
+                btn.classList.toggle("activo", btn.dataset.eje === clave);
+            });
+
+            document.getElementById("eje-actual").textContent = `Eje: ${data.titulo}`;
+            document.getElementById("respuesta").textContent = data.frase;
+            document.getElementById("paso-sugerido").textContent = data.paso;
+        }
+
+        function irASilla() {
+            if (ejeSeleccionado) {
+                localStorage.setItem("borrador_silla_eje", paginas[ejeSeleccionado].titulo);
+            }
+            window.location.href = "silla.html";
+        }
+
+        function irAAlquimia() {
+            if (ejeSeleccionado) {
+                localStorage.setItem("borrador_alquimia_eje", paginas[ejeSeleccionado].titulo);
+            }
+            window.location.href = "alquimia.html";
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            const contenedor = document.getElementById("chips-ejes");
+            Object.entries(paginas).forEach(([clave, data]) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "chip-eje";
+                btn.dataset.eje = clave;
+                btn.textContent = data.titulo;
+                btn.addEventListener("click", () => seleccionarEje(clave));
+                contenedor.appendChild(btn);
+            });
+            seleccionarEje("desamor");
+        });
+
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("service-worker.js").catch(() => {});
+            });
         }
     </script>
 </body>

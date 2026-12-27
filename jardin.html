@@ -1,43 +1,59 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <link rel="icon" type="image/png" href="icono.png">
+    <link rel="apple-touch-icon" href="icono.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0c10">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
     <title>Jardín de Cenizas - Sicología del Despojo</title>
 
     <script>
         if (!localStorage.getItem("usuarioLogueado")) {
-            window.location.href = "salida.html";
+            window.location.replace("salida.html");
         }
     </script>
 
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
     <style>
         body {
-            margin: 0; padding: 24px; box-sizing: border-box;
-            font-family: 'Montserrat', sans-serif; color: #e1e4e6;
-            min-height: 100vh; display: flex; flex-direction: column;
-            align-items: center; padding-bottom: 100px;
-            background-image: linear-gradient(rgba(10, 12, 16, 0.72), rgba(10, 12, 16, 0.72)), url('tunel.jpg');
-            background-size: cover; background-position: center; background-attachment: fixed;
-            background-color: #0a0c10; text-align: center;
+            margin: 0;
+            padding: calc(env(safe-area-inset-top) + 22px) 24px 158px;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            color: #e1e4e6;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            background-image: linear-gradient(rgba(10, 12, 16, 0.72), rgba(10, 12, 16, 0.76)), url('tunel.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-color: #0a0c10;
+            text-align: center;
         }
 
-        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 24px; margin: 20px 0 8px; letter-spacing: 2px; text-shadow: 2px 4px 15px rgba(0,0,0,1); }
-        .contador-sesion { font-size: 11px; color: #94a3b8; letter-spacing: 1px; margin-bottom: 18px; }
+        h1 { font-family: 'Cinzel', serif; color: #c4a46c; font-size: 24px; margin: 12px 0 22px; letter-spacing: 2px; text-shadow: 2px 4px 15px rgba(0,0,0,1); }
 
         .contenedor-jardin { width: 100%; max-width: 340px; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
-        .consigna { font-size: 13px; color: #cbd5e1; margin: 0 0 14px; }
+        .consigna { font-size: 13px; color: #cbd5e1; margin: 0 0 14px; line-height: 1.5; }
 
         .marco-ceniza { position: relative; width: 100%; min-height: 128px; margin-bottom: 14px; }
 
         #input-ceniza {
-            width: 100%; height: 128px; background: rgba(10, 12, 16, 0.55);
+            width: 100%; height: 128px; background: rgba(10, 12, 16, 0.62);
             border: 1px solid #c4a46c; color: #fff; padding: 15px;
             box-sizing: border-box; border-radius: 4px; font-family: 'Montserrat', sans-serif;
             font-size: 13px; line-height: 1.45; resize: none; outline: none;
         }
-        #input-ceniza:focus { border-color: #e3d3b4; background: rgba(15, 23, 42, 0.75); }
+        #input-ceniza:focus { border-color: #e3d3b4; background: rgba(15, 23, 42, 0.8); }
         #input-ceniza.oculto { visibility: hidden; pointer-events: none; }
 
         /* Capa fantasma que se disuelve como humo */
@@ -60,7 +76,7 @@
 
         .btn-ritual {
             padding: 12px 24px; border: 1px solid #c4a46c;
-            background: rgba(196, 164, 108, 0.14); color: #e3d3b4;
+            background: rgba(196, 164, 108, 0.16); color: #e3d3b4;
             cursor: pointer; text-transform: uppercase; font-size: 11px;
             letter-spacing: 2px; font-weight: 700; width: 100%; border-radius: 4px;
         }
@@ -70,27 +86,53 @@
         .cierre-ceniza {
             display: none; margin-top: 10px; padding: 20px 16px;
             border: 1px solid rgba(196, 164, 108, 0.35);
-            background: rgba(10, 12, 16, 0.72); border-radius: 8px;
+            background: rgba(10, 12, 16, 0.78); border-radius: 8px;
         }
         .cierre-ceniza.visible { display: block; animation: aparecer 0.9s ease; }
         @keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
         .cierre-ceniza p { font-style: italic; color: #c4a46c; margin: 0 0 16px; font-size: 14px; }
 
+        /* BANNER DE CRISIS FIJO ARRIBA DEL MENÚ */
+        .banner-crisis-fijo {
+            position: fixed;
+            bottom: calc(env(safe-area-inset-bottom) + 84px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 340px;
+            z-index: 110;
+            background: rgba(10, 12, 16, 0.88);
+            border: 1px solid rgba(196, 164, 108, 0.35);
+            border-radius: 999px;
+            padding: 7px 14px;
+            box-sizing: border-box;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.7px;
+            color: #e3d3b4;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+        }
+        .banner-crisis-fijo .crisis { color: #ffd166; font-weight: 700; text-transform: uppercase; }
+        .banner-crisis-fijo a { color: #ff5c5c; font-weight: 700; text-decoration: underline; }
+
         /* Menú Inferior */
         .menu-inferior {
-            position: fixed; bottom: 0; left: 0; right: 0; height: 75px;
+            position: fixed; bottom: 0; left: 0; right: 0; height: 72px;
             background: rgba(15, 18, 22, 0.95); backdrop-filter: blur(10px);
             border-top: 1px solid rgba(196, 164, 108, 0.25);
-            display: flex; justify-content: center; align-items: center; gap: 15px; padding: 0 20px; z-index: 100;
+            display: flex; justify-content: center; align-items: center; gap: 12px;
+            padding: 0 18px env(safe-area-inset-bottom); z-index: 100;
         }
-        .btn-nav { flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #c4a46c; color: #c4a46c; padding: 12px; border-radius: 4px; text-decoration: none; text-align: center; font-weight: bold; font-size: 12px; text-transform: uppercase; }
-        .btn-salir-menu { flex: 1; max-width: 140px; background: rgba(10, 12, 16, 0.7); border: 1px solid #ff6b6b; color: #ff6b6b; padding: 12px; border-radius: 4px; cursor: pointer; font-size: 12px; text-transform: uppercase; font-weight: bold; }
+        .btn-nav { flex: 1; max-width: 150px; background: rgba(10, 12, 16, 0.75); border: 1px solid #c4a46c; color: #c4a46c; padding: 12px; border-radius: 4px; text-decoration: none; text-align: center; font-weight: bold; font-size: 11px; text-transform: uppercase; }
+        .btn-salir-menu { flex: 1; max-width: 150px; background: rgba(10, 12, 16, 0.75); border: 1px solid #ff6b6b; color: #ff6b6b; padding: 12px; border-radius: 4px; cursor: pointer; font-size: 11px; text-transform: uppercase; font-weight: bold; }
     </style>
 </head>
 <body>
 
     <h1>Jardín de Cenizas</h1>
-    <div id="contador-sesion" class="contador-sesion">Soltados hoy: 0</div>
 
     <div class="contenedor-jardin">
         <div id="area-transmutacion">
@@ -107,13 +149,16 @@
         </div>
     </div>
 
+    <div class="banner-crisis-fijo" aria-label="Aviso de soporte ante crisis">
+        Ante cualquier <span class="crisis">crisis</span> dirigirse a <a href="soporte.html">SOPORTE</a>
+    </div>
+
     <nav class="menu-inferior">
         <a href="vestidor.html" class="btn-nav">Vestidor</a>
         <button class="btn-salir-menu" type="button" onclick="cerrarSesion()">Salir</button>
     </nav>
 
     <script>
-        let soltadosEnSesion = 0;
         let enProceso = false;
 
         function transmutar() {
@@ -146,8 +191,6 @@
             setTimeout(() => {
                 humo.remove();
                 document.getElementById("area-transmutacion").style.display = "none";
-                soltadosEnSesion += 1;
-                document.getElementById("contador-sesion").textContent = `Soltados hoy: ${soltadosEnSesion}`;
                 document.getElementById("cierre-ceniza").classList.add("visible");
                 enProceso = false;
                 btn.disabled = false;
@@ -167,6 +210,12 @@
         function cerrarSesion() {
             localStorage.removeItem("usuarioLogueado");
             window.location.href = "salida.html";
+        }
+
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("service-worker.js").catch(() => {});
+            });
         }
     </script>
 </body>
