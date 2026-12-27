@@ -117,12 +117,12 @@
         }
         textarea:focus { outline: none; border-color: #c4a46c; background: rgba(10, 12, 16, 0.86); }
 
-        /* Bloque de propina a voluntad */
+        /* Bloque de aporte benévolo */
         .caja-propina {
-            background: rgba(15, 18, 22, 0.84);
-            border: 1px solid rgba(196, 164, 108, 0.38);
+            background: rgba(15, 18, 22, 0.82);
+            border: 1px solid rgba(196, 164, 108, 0.32);
             border-radius: 6px;
-            padding: 14px;
+            padding: 15px;
             text-align: center;
             box-shadow: 0 6px 20px rgba(0,0,0,0.55);
         }
@@ -132,25 +132,18 @@
             font-size: 13px;
             letter-spacing: 1.2px;
             text-transform: uppercase;
-            margin: 0 0 6px;
+            margin: 0 0 7px;
         }
         .caja-propina p {
-            margin: 0 0 11px;
+            margin: 0 0 12px;
             font-size: 12px;
             color: #cbd5e1;
-            line-height: 1.45;
+            line-height: 1.5;
         }
-        .fila-propina {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .btn-propina {
-            flex: 1;
-            min-width: 130px;
-            background: rgba(196, 164, 108, 0.16);
-            border: 1px solid #c4a46c;
+        .btn-abrir-modal {
+            width: 100%;
+            background: rgba(196, 164, 108, 0.14);
+            border: 1px solid rgba(196, 164, 108, 0.75);
             color: #e3d3b4;
             padding: 10px 12px;
             border-radius: 4px;
@@ -158,18 +151,11 @@
             font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.9px;
-            text-decoration: none;
+            letter-spacing: 1px;
             cursor: pointer;
             box-sizing: border-box;
         }
-        .btn-propina:active { background: #c4a46c; color: #0a0c10; }
-        .alias-dato {
-            margin-top: 9px;
-            font-size: 11px;
-            color: #94a3b8;
-            word-break: break-all;
-        }
+        .btn-abrir-modal:active { background: #c4a46c; color: #0a0c10; }
 
         .btn-enviar-feedback {
             background: rgba(196, 164, 108, 0.96);
@@ -213,8 +199,9 @@
 
         .aviso-estado {
             min-height: 18px;
+            margin-top: 8px;
             font-size: 11.5px;
-            color: #ff6b6b;
+            color: #e3d3b4;
             text-align: center;
             font-weight: 600;
         }
@@ -231,6 +218,110 @@
         }
         .pantalla-exito.visible { display: flex; flex-direction: column; gap: 14px; }
         .pantalla-exito p { font-size: 13.5px; line-height: 1.6; color: #cbd5e1; margin: 0; }
+
+        /* Modal flotante de aporte */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 7, 10, 0.78);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 300;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .modal-backdrop.abierto { display: flex; }
+
+        .modal-caja {
+            width: 100%;
+            max-width: 336px;
+            background: #0f1216;
+            border: 1px solid #c4a46c;
+            border-radius: 10px;
+            padding: 20px 18px;
+            box-sizing: border-box;
+            text-align: center;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.88);
+        }
+        .modal-caja h3 {
+            font-family: 'Cinzel', serif;
+            color: #c4a46c;
+            font-size: 17px;
+            margin: 0 0 6px;
+            letter-spacing: 1.2px;
+        }
+        .modal-caja .modal-texto {
+            font-size: 12px;
+            color: #cbd5e1;
+            margin: 0 0 14px;
+            line-height: 1.5;
+        }
+        .modal-opciones {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .opcion-aporte {
+            background: rgba(10, 12, 16, 0.85);
+            border: 1px solid rgba(196, 164, 108, 0.45);
+            border-radius: 6px;
+            padding: 12px;
+            text-align: left;
+        }
+        .opcion-aporte-titulo {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: #e3d3b4;
+            margin-bottom: 4px;
+        }
+        .opcion-aporte-dato {
+            font-size: 11.5px;
+            color: #94a3b8;
+            word-break: break-all;
+            margin-bottom: 9px;
+        }
+        .fila-botones-opcion {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-opcion {
+            flex: 1;
+            padding: 8px 10px;
+            border-radius: 4px;
+            border: 1px solid #c4a46c;
+            background: rgba(196, 164, 108, 0.16);
+            color: #e3d3b4;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+        .btn-opcion:active { background: #c4a46c; color: #0a0c10; }
+        .btn-cerrar-modal {
+            width: 100%;
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid rgba(196, 164, 108, 0.35);
+            background: transparent;
+            color: #c4a46c;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
 
         /* BANNER DE CRISIS FIJO ARRIBA DEL MENÚ */
         .banner-crisis-fijo {
@@ -300,15 +391,10 @@
 
             <div class="caja-propina" id="propina-form">
                 <h2>Aporte a voluntad</h2>
-                <p>El portal es gratuito. Si te sirvió el recorrido y querés bancar el mantenimiento y futuras mejoras, podés dejar una propina opcional.</p>
-                <div class="fila-propina">
-                    <a id="link-propina-form" class="btn-propina" href="#" target="_blank" rel="noopener noreferrer">Dejar propina</a>
-                    <button type="button" class="btn-propina" onclick="copiarAlias()">Copiar alias</button>
-                </div>
-                <div id="texto-alias-form" class="alias-dato"></div>
+                <p>Este espacio es y seguirá siendo libre. Si en algún momento sentís ganas de acompañar el mantenimiento o futuras ediciones, tenés las vías abiertas sin compromiso.</p>
+                <button type="button" class="btn-abrir-modal" onclick="abrirModalAporte('aviso-estado')">Ver vías de aporte</button>
+                <div id="aviso-estado" class="aviso-estado"></div>
             </div>
-
-            <div id="aviso-estado" class="aviso-estado"></div>
 
             <button type="submit" id="btn-enviar" class="btn-enviar-feedback">Enviar Anónimamente</button>
             <a href="salida.html" class="btn-cancelar">Volver a Salida</a>
@@ -319,16 +405,44 @@
             <p id="texto-exito">Tu feedback anónimo fue registrado con éxito. Nos ayuda a seguir perfeccionando cada rincón de Sicología del Despojo.</p>
 
             <div class="caja-propina" id="propina-exito">
-                <h2>¿Querés sumar un gesto?</h2>
-                <p>Cualquier aporte voluntario ayuda a sostener el dominio, el audio y las próximas habitaciones.</p>
-                <div class="fila-propina">
-                    <a id="link-propina-exito" class="btn-propina" href="#" target="_blank" rel="noopener noreferrer">Dejar propina</a>
-                    <button type="button" class="btn-propina" onclick="copiarAlias()">Copiar alias</button>
-                </div>
-                <div id="texto-alias-exito" class="alias-dato"></div>
+                <h2>Aporte a voluntad</h2>
+                <p>Si querés dejar un gesto simbólico para sostener este refugio, podés elegir acá.</p>
+                <button type="button" class="btn-abrir-modal" onclick="abrirModalAporte('aviso-exito')">Ver vías de aporte</button>
+                <div id="aviso-exito" class="aviso-estado"></div>
             </div>
 
             <button type="button" class="btn-enviar-feedback" onclick="window.location.replace('index.html');">Ir al Inicio</button>
+        </div>
+    </div>
+
+    <!-- Modal flotante de aporte -->
+    <div id="modal-aporte" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-aporte" onclick="cerrarModalPorFondo(event)">
+        <div class="modal-caja">
+            <h3 id="titulo-modal-aporte">Aporte Voluntario</h3>
+            <p class="modal-texto">Elegí la opción que te resulte más cómoda. Nada es obligatorio.</p>
+
+            <div class="modal-opciones">
+                <div class="opcion-aporte">
+                    <div class="opcion-aporte-titulo">Argentina (ARS)</div>
+                    <div id="dato-arg-visible" class="opcion-aporte-dato">Alias pendiente de configurar</div>
+                    <div class="fila-botones-opcion">
+                        <button type="button" class="btn-opcion" onclick="copiarDato(ALIAS_ARS, 'Alias ARS')">Copiar alias</button>
+                        <a id="link-arg" class="btn-opcion" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Abrir link</a>
+                    </div>
+                </div>
+
+                <div class="opcion-aporte">
+                    <div class="opcion-aporte-titulo">Exterior / USD (ARQ)</div>
+                    <div id="dato-ext-visible" class="opcion-aporte-dato">Dato pendiente de configurar</div>
+                    <div class="fila-botones-opcion">
+                        <button type="button" class="btn-opcion" onclick="copiarDato(DATO_USD, 'Dato USD')">Copiar dato</button>
+                        <a id="link-ext" class="btn-opcion" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Abrir link</a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="aviso-modal" class="aviso-estado"></div>
+            <button type="button" class="btn-cerrar-modal" onclick="cerrarModalAporte()">Cerrar</button>
         </div>
     </div>
 
@@ -342,45 +456,101 @@
     </nav>
 
     <script>
-        // Completá estos dos datos cuando tengas tu enlace o alias listo:
-        const LINK_PROPINA = ""; // Ej: "https://cafecito.app/tu_usuario"
-        const ALIAS_PROPINA = ""; // Ej: "juanmabali.mp"
+        const ALIAS_ARS = "juanmabali.mp";
+        const LINK_ARGENTINA = "";
+        const DATO_USD = "$juanmabali";
+        const LINK_EXTERIOR = "";
 
-        function configurarPropina() {
-            const tieneLink = Boolean(LINK_PROPINA.trim());
-            const tieneAlias = Boolean(ALIAS_PROPINA.trim());
+        let destinoAvisoActual = "aviso-estado";
 
-            ["link-propina-form", "link-propina-exito"].forEach((id) => {
-                const el = document.getElementById(id);
-                if (!el) return;
-                if (tieneLink) {
-                    el.href = LINK_PROPINA.trim();
-                } else {
-                    el.removeAttribute("href");
-                    el.addEventListener("click", (ev) => {
-                        ev.preventDefault();
-                        document.getElementById("aviso-estado").textContent = "Configurá LINK_PROPINA o usá el alias cuando lo tengas listo.";
-                    });
-                }
-            });
+        function configurarModalAporte() {
+            const argLimpio = ALIAS_ARS.trim();
+            const extLimpio = DATO_USD.trim();
 
-            const msgAlias = tieneAlias ? `Alias: ${ALIAS_PROPINA.trim()}` : "Alias pendiente de configurar";
-            ["texto-alias-form", "texto-alias-exito"].forEach((id) => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = msgAlias;
-            });
+            document.getElementById("dato-arg-visible").textContent = argLimpio
+                ? `Alias Mercado Pago: ${argLimpio}`
+                : "Alias pendiente de configurar";
+            document.getElementById("dato-ext-visible").textContent = extLimpio
+                ? `Cuenta ARQ (USD): ${extLimpio}`
+                : "Dato pendiente de configurar";
+
+            const linkArg = document.getElementById("link-arg");
+            if (LINK_ARGENTINA.trim()) {
+                linkArg.href = LINK_ARGENTINA.trim();
+                linkArg.style.display = "";
+            }
+
+            const linkExt = document.getElementById("link-ext");
+            if (LINK_EXTERIOR.trim()) {
+                linkExt.href = LINK_EXTERIOR.trim();
+                linkExt.style.display = "";
+            }
         }
 
-        function copiarAlias() {
-            const aviso = document.getElementById("aviso-estado");
-            if (!ALIAS_PROPINA.trim()) {
-                aviso.textContent = "Todavía no cargaste ALIAS_PROPINA en el código.";
+        function abrirModalAporte(idAvisoDestino = "aviso-estado") {
+            destinoAvisoActual = idAvisoDestino;
+            const avisoModal = document.getElementById("aviso-modal");
+            avisoModal.textContent = "";
+            document.getElementById("modal-aporte").classList.add("abierto");
+        }
+
+        function cerrarModalAporte() {
+            document.getElementById("modal-aporte").classList.remove("abierto");
+        }
+
+        function cerrarModalPorFondo(e) {
+            if (e.target.id === "modal-aporte") {
+                cerrarModalAporte();
+            }
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") cerrarModalAporte();
+        });
+
+        function copiarFallback(texto, onOk, onFail) {
+            const tmp = document.createElement("input");
+            tmp.value = texto;
+            document.body.appendChild(tmp);
+            tmp.select();
+            try {
+                document.execCommand("copy");
+                onOk();
+            } catch {
+                onFail();
+            }
+            tmp.remove();
+        }
+
+        function copiarDato(valor, etiqueta) {
+            const limpio = (valor || "").trim();
+            const avisoModal = document.getElementById("aviso-modal");
+            const avisoPagina = document.getElementById(destinoAvisoActual);
+
+            if (!limpio) {
+                avisoModal.style.color = "#ffd166";
+                avisoModal.textContent = `${etiqueta} aún no configurado.`;
                 return;
             }
+
+            const informarOk = () => {
+                avisoModal.style.color = "#9ab052";
+                avisoModal.textContent = `${etiqueta} copiado.`;
+                if (avisoPagina) {
+                    avisoPagina.style.color = "#9ab052";
+                    avisoPagina.textContent = `${etiqueta} copiado al portapapeles.`;
+                }
+            };
+
+            const informarManual = () => {
+                avisoModal.style.color = "#ffd166";
+                avisoModal.textContent = `Copialo manual: ${limpio}`;
+            };
+
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(ALIAS_PROPINA.trim())
-                    .then(() => { aviso.style.color = "#9ab052"; aviso.textContent = "Alias copiado."; })
-                    .catch(() => { aviso.style.color = "#ff6b6b"; aviso.textContent = "No se pudo copiar el alias."; });
+                navigator.clipboard.writeText(limpio).then(informarOk).catch(() => copiarFallback(limpio, informarOk, informarManual));
+            } else {
+                copiarFallback(limpio, informarOk, informarManual);
             }
         }
 
@@ -447,7 +617,7 @@
             }
         });
 
-        configurarPropina();
+        configurarModalAporte();
 
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
